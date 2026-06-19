@@ -1,0 +1,801 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Управление VPS
+Бэкапы
+SSL
+Локальная сеть
+IP-адреса
+DBaaS
+Балансировщик
+Облачные бэкапы
+Мониторинг
+Мониторинг. Проверки
+Мониторинг. Контакты
+Домены
+Партнерская программа
+Оплата и финансы
+DBaaS
+объект
+описание
+Работа с управляемыми базами данных
+применяемость
+VPS
+путь к объекту
+POST https://api.sweb.ru/dbaas
+требование к авторизации
+да
+список методов
+index;
+setUpgradeAgree;
+getAvailableConfig;
+getConstructorPlanId;
+getFirstOrderInfo;
+removeFirst;
+createInstance;
+editInstance;
+removeInstance;
+deleteDatabase;
+validateUsers.
+index
+метод
+описание
+Возвращает объект управления DBaaS с элементами
+возвращаемые значения в свойствах объекта
+'id' int ID кластера
+'billing_id' string Cтроковый ID услуги (имеет вид (<customer_id>_dbaas_<number>), где <customer_id> - логин пользователя, <number> - порядковый номер кластера у пользователя)
+'price' float Цена за услугу
+'plan' array Информация о тарифе:
+'id' int ID тарифа
+'name' string Название тарифа
+'cpu' int Количество CPU
+'memory' int Количество ГБ памяти
+'storage' int Количество ГБ диска
+'active' boolean Активна ли услуга
+'ts_will_be_deleted' string|null Дата удаления бета-кластера
+'blockUi' boolean Блокировано ли управление в ПУ
+'currentAction' string|null Текущее выполняемое действие над услугой
+'instance_uuid' string UUID кластера
+'name' string Отображаемое имя кластера (пользовательское, а если его нет, то billing_id)
+'display_name' string Пользовательское имя кластера
+'status' string|null Статус кластера в MPU DBaaS
+'engine' string Тип и версия СУБД
+'instances' int Количество экземпляров кластера (т.е. 1 + количество реплик), возможные значения 1,2,3
+'sync_replicas' int Количество синхронных реплик (возможные значения 1,2)
+'read_replicas' int Количество асинхронных реплик (возможные значения 1,2)
+'replicas' int Количество реплик (возможные значения 1,2)
+'is_enabled' boolean Включен ли кластер в MPU
+'ip' string Данные для подключения (ip:port)
+'endpoints' array Данные подключения к репликам, может быть один или два элемента (в зависимости от типа реплик):
+'port' int Порт
+'type' string Доступ для чтения и записи
+'ip' string IP
+'users' array Список пользователей кластера:
+'name' string Имя пользователя
+'databases' array Список баз данных:
+'name' string Техническое имя базы данных
+'size' int Размер базы данных
+'users' array Пользователи базы данных:
+'name' string Имя пользователя
+'display_name' string Отоброжаемое имя базы данных
+'total_count' string Общее количество кластеров на бете
+'max_count' int Максимальное количество кластеров на бете
+'can_create' boolean Возможность создания кластера
+'upgrade_agree' boolean Cогласен ли пользователь с кластером на бете на переход на платную версию (true|false, если пользователь выбрал; null - если не выбирал)
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"940190698833751.BkvLrHisqg"
+"result":{
+"instances":[
+{
+"id":380
+"billing_id":"testuser_dbaas_1"
+"price":398
+"plan":{
+"id":"2"
+"name":"DBAAS-1/1/10"
+"cpu":"1"
+"memory":"1"
+"storage":"10"
+}
+"active":true
+"ts_will_be_deleted":NULL
+"blockUi":false
+"currentAction":NULL
+"instance_uuid":"c000000-1111-222d-ns13-44444444b31d"
+"name":"testuser_dbaas_1"
+"display_name":""
+"status":"ready"
+"engine":"MySQL 5.7"
+"instances":1
+"sync_replicas":0
+"read_replicas":0
+"is_enabled":true
+"replicas":0
+"ip":"11.222.44.55:66666"
+"endpoints":[
+{
+"ip":"11.222.44.55"
+"port":66666
+"type":"rw"
+}
+]
+"users":[
+{
+"name":"test"
+}
+]
+"databases":[
+{
+"name":"test"
+"size":0
+"users":[]
+"display_name":""
+}
+]
+}
+]
+"can_create":true
+"total_count":"8"
+"max_count":110
+"upgrade_agree":NULL
+}
+}
+
+setUpgradeAgree
+метод
+описание
+Сохранение выбора пользователя о переходе на платную версию
+возвращаемое значение
+1 - при успехе, 0 - при невозможности сохранить выбор
+параметры в запросе
+upgradeAgree
+boolean
+выбор пользователя, переходить (true) или не переходить (false) на платную версию
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"setUpgradeAgree"
+"params":{
+"upgradeAgree":true
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"043763112537300.NjnVsZXvtg"
+"result":1
+}
+
+getAvailableConfig
+метод
+описание
+Возвращает данные для отображения страницы создания кластера: доступные тарифы и версии баз данных
+возвращаемые значения в свойствах объекта
+'plans' array Тарифы:
+'id' int ID тарифа
+'name' string Название тарифа
+'cpu' int Количество CPU
+'memory' int Количество ГБ памяти
+'storage' int Количество ГБ диска
+'engines' array Версии баз данных
+'kit' object Данные конфигуратора DBaaS
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getAvailableConfig"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"774851797408119.ONBGvHRoOL"
+"result":{
+"plans":[
+{
+"id":"1"
+"name":"Тестовый"
+"cpu":"2"
+"memory":"2"
+"storage":"40"
+}
+]
+"engines":{
+"PostgreSQL":[
+{
+"name":"PostgreSQL 13"
+"version":"13"
+}
+{
+"name":"PostgreSQL 14"
+"version":"14"
+}
+{
+"name":"PostgreSQL 15"
+"version":"15"
+}
+]
+"MySQL":[
+{
+"name":"MySQL 5.7"
+"version":"5.7"
+}
+{
+"name":"MySQL 8.0"
+"version":"8.0"
+}
+]
+}
+"kit":{
+"cpu":{
+"start":1
+"end":8
+"step":1
+"price":NULL
+"prices":[
+{
+"start":1
+"end":2
+"price":131
+}
+{
+"start":3
+"end":6
+"price":164
+}
+{
+"start":7
+"end":NULL
+"price":157
+}
+]
+}
+"memory":{
+"start":1
+"end":16
+"step":1
+"values":[]
+"price":NULL
+"prices":[
+{
+"start":1
+"end":1
+"price":28
+}
+{
+"start":2
+"end":2
+"price":34
+}
+{
+"start":3
+"end":10
+"price":35
+}
+{
+"start":11
+"end":NULL
+"price":34
+}
+]
+}
+"storage":{
+"start":10
+"end":160
+"step":10
+"values":[
+15
+]
+"price":NULL
+"prices":[
+{
+"start":10
+"end":19
+"price":7.5
+}
+{
+"start":20
+"end":29
+"price":15
+}
+{
+"start":30
+"end":50
+"price":9.5
+}
+{
+"start":51
+"end":139
+"price":8.5
+}
+{
+"start":140
+"end":150
+"price":9
+}
+{
+"start":151
+"end":NULL
+"price":13.5
+}
+]
+"price_backup":NULL
+"prices_backup":[
+{
+"start":10
+"end":19
+"price":0.5
+}
+{
+"start":20
+"end":50
+"price":0.6
+}
+{
+"start":51
+"end":120
+"price":0.65
+}
+{
+"start":121
+"end":NULL
+"price":0.6
+}
+]
+}
+"categoryId":"dbaas"
+}
+}
+}
+
+getConstructorPlanId
+метод
+описание
+Возвращает id тарифного плана конфигуратора DBaaS по значениям кол-ва ядер, ОЗУ, объема диска и количеству реплик
+возвращаемое значение
+id тарифа конфигуратора DBaaS
+параметры в запросе
+cpu
+integer
+количество ядер CPU
+memory
+integer
+ОЗУ в Гб
+storage
+integer
+жесткий диск в Гб
+replicas
+integer
+количество реплик (по умолчанию 0, т.к. только master-экземпляр)
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getConstructorPlanId"
+"params":{
+"cpu":1
+"memory":2
+"storage":160
+"replicas":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"805173882260939.QzvebSxwrn"
+"result":96
+}
+
+getFirstOrderInfo
+метод
+описание
+Получение информации о первом заказе
+возвращаемые значения в свойствах объекта
+'plan' string|null Название плана
+'engine' string|null Полное название типа и версии СУБД
+'engine_type' string|null Название типа СУБД - 'PostgreSQL' или 'MySQL'
+'engine_version' string|null Версия СУБД
+'cpu' int Кол-во ядер CPU
+'memory' int|null Количество памяти (ОЗУ) в Гб
+'storage' int|null Размер жесткого диска в Гб
+'sync_replicas' int|null Количество синхронных реплик
+'read_replicas' int|null Количество асинхронных реплик
+'replicas' int|null Общее количество реплик (= sync_replicas + read_replicas)
+'instances' int|null Общее количество кластеров (= replicas + 1 (master))
+'price_per_month' int|null Цена за месяц
+'pay_period' int|null Цена за период
+'plan_is_constructor' boolean|null Флаг сконструированного тарифа
+'clearAvailable' boolean|null Доступна возможность очистки первого заказа
+'promocode' string|null Промо-код на скидку (не партнерский) введенный при регистрации
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getFirstOrderInfo"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"761824117910249.gTREMmaKdQ"
+"result":{
+"plan":"DBAAS-1/1/10"
+"engine":"PostgreSQL 13"
+"engine_type":"PostgreSQL"
+"engine_version":"13"
+"cpu":"1"
+"memory":"1"
+"storage":"10"
+"sync_replicas":"0"
+"read_replicas":"0"
+"replicas":0
+"instances":1
+"price_per_month":398
+"pay_period":1
+"plan_is_constructor":true
+"clearAvailable":true
+"promocode":NULL
+}
+}
+
+removeFirst
+метод
+описание
+Удаление первого заказа: доступно, если заказ ещё не был оплачен и услуга не стартовала
+возвращаемое значение
+1 - если операция прошла успешно, ошибка 'Доступ запрещен' - при отсутствии первого заказа
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeFirst"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"646799917250651.hBiYbBKTRm"
+"result":1
+}
+
+createInstance
+метод
+описание
+Создание кластера (инициирует создание кластера)
+возвращаемые значения в свойствах объекта
+объект Success ('Создание кластера баз данных запущено'), т.е. отображение сообщения
+параметры в запросе
+engineType
+string
+тип СУБД ('PostgreSQL', 'MySQL')
+engineVersion
+string
+версия СУБД (PostgreSQL: '12', '13', '14', '15', '16'; MySQL: '5.7', '8.0')
+users
+array
+массив пользователей: [['name': 'логин', 'password': 'пароль']]
+planId
+integer
+id тарифа DBaaS
+displayName
+string
+отображаемое имя кластера
+instanceOptions
+array
+массив настроек кластера (по умолчанию пустой массив [], который воспринимается как ['sync_replicas': 0, 'read_replicas': 0, 'is_enabled': true])
+dbDisplayName
+string
+отображаемое имя первой базы данных (по умолчанию пустая строка)
+dbOptions
+array
+массив настроек БД, сейчас можно указать список пользователей (поле 'users') для первой БД (по умолчанию: ['users': []]
+databases
+array
+массив с данными дополнительных БД (по умолчанию пустой массив []), можно указать следующие поля: name - имя БД, display_name - отображаемое имя БД (аналогично параметру $dbDisplayName), users - список пользователей (аналогично параметру $dbOptions 'users')
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createInstance"
+"params":{
+"engineType":"PostgreSQL"
+"engineVersion":"13"
+"users":[
+{
+"name":"test1"
+"password":"Pass_ByTest1"
+}
+]
+"planId":3
+"displayName":"Тестовая управляемая база данных"
+"instanceOptions":{
+"sync_replicas":1
+"read_replicas":0
+}
+"dbDisplayName":"тестовая база данных"
+"dbOptions":{
+"users":[
+"test1"
+]
+}
+"databases":[
+{
+"name":"testDB"
+"users":[
+"test1"
+]
+"display_name":"тест"
+"recreate":false
+}
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"518396257625850.QFcjYWFnZy"
+"result":{
+"extendedResult":{
+"code":1
+"message":"Создание кластера баз данных запущено"
+"data":[]
+}
+}
+}
+
+editInstance
+метод
+описание
+Редактирование кластера
+возвращаемое значение
+1 - при успехе, 0 - при неуспешном сохранении изменений
+параметры в запросе
+billingId
+string
+строка-идентификатор услуги
+users
+array
+массив пользователей вида [['name': 'username1', 'password': 'password1'],['name': 'username2'],...] — при наличии поля password пользователь будет создан; — при отсутствии поля password существующий пользователь не будет удален; — отсутствующие в массиве пользователи, которые существуют в кластере, будут удалены
+planId
+integer
+ID тарифа DBaaS (по умолчанию null)
+displayName
+string
+отображаемое имя кластера (по умолчанию null)
+instanceOptions
+array
+массив настроек кластера, доступны поля 'sync_replicas' (количество синх. реплик) и 'read_replicas' (количество асинх. реплик)
+databases
+array
+список баз данных (по умолчанию null, базы не редактируются), можно указать следующие поля: name — имя БД, display_name — отображаемое имя БД, users — список пользователей, owner — владелец базы из списка пользователей (только для Postgres), recreate — флаг удалить и создать заново)
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"editInstance"
+"params":{
+"billingId":"testuser_dbaas_1"
+"users":[
+{
+"name":"test1"
+"password":"Pass_ByTest1"
+}
+]
+"planId":3
+"displayName":"Тестовая управляемая база данных измененная"
+"instanceOptions":{
+"sync_replicas":1
+"read_replicas":0
+}
+"databases":[
+{
+"name":"testDB"
+"users":[
+"test1"
+]
+"display_name":"тест"
+"recreate":false
+}
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"223041426436931.VZCXUroRQR"
+"result":1
+}
+
+removeInstance
+метод
+описание
+Удаление кластера
+возвращаемое значение
+1 - если операция прошла успешно
+параметры в запросе
+billingId
+string
+строка-идентификатор услуги
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeInstance"
+"params":{
+"billingId":"testuser_dbaas_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"717440652389383.KXebIvRDKD"
+"result":1
+}
+
+deleteDatabase
+метод
+описание
+Удаление отдельной базы данных из кластера
+возвращаемые значения в свойствах объекта
+объект Success ('База данных удалена'), т.е. отображение сообщения
+параметры в запросе
+billingId
+string
+строка-идентификатор услуги
+dbName
+string
+техническое имя базы данных
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"deleteDatabase"
+"params":{
+"billingId":"testuser_dbaas_1"
+"dbName":"test1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"751514909364661.eAIFZoKumN"
+"result":{
+"extendedResult":{
+"code":1
+"message":"База данных удалена"
+"data":[]
+}
+}
+}
+
+validateUsers
+метод
+описание
+Проверяет список пользователей кластера БД
+возвращаемое значение
+если в списке пользователей ошибка, отображает ошибку, если нет - true
+параметры в запросе
+users
+array
+массив пользователей: [['name': 'логин', 'password': 'пароль']]
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"validateUsers"
+"params":{
+"users":[
+{
+"name":"test1"
+"password":"Pass_ByTest1"
+}
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"729157221102351.ASdoiGcIQY"
+"result":true
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

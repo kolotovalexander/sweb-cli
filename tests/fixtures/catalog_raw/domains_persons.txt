@@ -1,0 +1,414 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Домены
+Домены
+Доменные бонусы
+Доменные персоны
+DNS
+Партнерская программа
+Оплата и финансы
+Доменные персоны
+объект
+описание
+Операции с доменными персонами
+применяемость
+Домены
+путь к объекту
+POST https://api.sweb.ru/domains/persons
+требование к авторизации
+да
+список методов
+index;
+getinfo;
+createFizIp;
+createJur.
+index
+метод
+описание
+Cписок доменных персон у пользователя
+возвращаемые значения в свойствах элементов массива
+'props_filled' int Заполнены реквизиты
+'persons' array Список доменных персон со свойствами:
+'name' string Имя
+'sweb_handle' string Идентификатор
+'str' string Идентификатор строкой
+'id' int ID персоны
+'type' string Тип
+'resident' int Резидент РФ
+'used' int Использовалась
+'valid' int Валидная
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"018883518829194.MZdvNIEFfA"
+"result":[
+{
+"props_filled":1
+"persons":[
+{
+"name":"Иванов Иван Иванович"
+"sweb_handle":"SWEB-FIZ-III-2168"
+"str":"[SWEB-FIZ-III-2168] Иванов Иван Иванович"
+"id":367684
+"type":"f"
+"resident":0
+"used":0
+"valid":1
+}
+{
+"name":"ИП Иванов Иван Иванович"
+"sweb_handle":"SWEB-IP-IIII-15"
+"str":"[SWEB-IP-IIII-15] ИП Иванов Иван Иванович"
+"id":368973
+"type":"ip"
+"resident":1
+"used":0
+"valid":1
+}
+{
+"name":"ООО "Ромашка""
+"sweb_handle":"SWEB-ORG-R-1424"
+"str":"[SWEB-ORG-R-1424] ООО "Ромашка""
+"id":368972
+"type":"u"
+"resident":0
+"used":0
+"valid":1
+}
+]
+}
+]
+}
+
+getinfo
+метод
+описание
+Подробная информация по ID персоны
+возвращаемые значения в свойствах элементов массива
+Для физ лица:
+'name' string
+'nameTrans' string
+'resident' bool
+'phones' string
+'emails' string
+'postIndex' string
+'postCity' string
+'postAddress' string
+'birthdate' string
+'passSeries' string
+'passNum' string
+'passDate' string
+'passOrg' string
+'inn' string|null
+'type' string
+'used' int
+Для юр.лица:
+'name' string
+'nameTrans' string
+'resident' bool
+'phones' string
+'faxes' string
+'emails' string
+'postIndex' string
+'postCity' string
+'postAddress' string
+'jurIndex' string
+'jurCity' string
+'jurAddress' string
+'inn' string|null
+'kpp' string|null
+'persName' string
+'persNameTrans' string
+'type' string
+'used' int
+параметры в запросе
+id
+integer
+ID персоны
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getinfo"
+"params":{
+"id":367684
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"766164522449319.dPYhAJEfUl"
+"result":[
+{
+"name":"Иванов Иван Иванович"
+"nameTrans":"Ivanov Ivan Ivanovich"
+"resident":false
+"phones":[
+"+7 999 9999999"
+]
+"emails":[
+"test@sweb.ru"
+]
+"postIndex":"197376"
+"postCity":"Санкт-Петербург"
+"postAddress":"наб. р. Карповки, д. 5, корп. 3"
+"birthdate":"1990-01-01"
+"passSeries":"4502"
+"passNum":"987432"
+"passDate":"2010-01-01"
+"passOrg":"ОВД района Южное Бутово города Москвы"
+"inn":NULL
+"type":"f"
+"used":0
+}
+]
+}
+
+createFizIp
+метод
+описание
+Создание доменной персоны физ. лица и ИП
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+name
+string
+Наименование организации (ФИО)
+resident
+boolean
+Резидент РФ
+phones
+string
+Телефон
+emails
+string
+E-mail представителя
+postIndex
+string
+Индекс
+postCity
+string
+Город
+postAddress
+string
+Адрес
+birthdate
+string
+Дата рождения
+passSeries
+string
+Серия паспорта
+passNum
+string
+Номер паспорта
+passDate
+string
+Дата выдачи
+passOrg
+string
+Кем выдан
+inn
+string
+ИНН
+id
+string
+ID персоны (передается в случае редактирования)
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createFizIp"
+"params":{
+"name":"ИП Иванов Иван Иванович"
+"resident":true
+"phones":"+7 999 9999999"
+"emails":"test@sweb.ru"
+"postIndex":"197376"
+"postCity":"Санкт-Петербург"
+"postAddress":"наб. р. Карповки, д. 5, корп. 3"
+"birthdate":"1990-01-01"
+"passSeries":"4502"
+"passNum":"987432"
+"passDate":"2010-01-01"
+"passOrg":"ОВД района Южное Бутово города Москвы"
+"inn":"123456789123"
+"id":NULL
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"988111247693118.UxbiAysLmD"
+"result":1
+}
+
+createJur
+метод
+описание
+Создание доменной персоны юр. лица
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+name
+string
+Наименование организации
+nameTrans
+string
+Наименование организации на латинице
+resident
+boolean
+Резидент РФ
+phones1
+string
+Телефон для уведомлений
+phones2
+string
+Телефон
+faxes
+string
+Факс
+emails
+string
+E-mail представителя
+postIndex
+string
+Индекс (почтовый адрес)
+postCity
+string
+Город (почтовый адрес)
+postAddress
+string
+Адрес (почтовый адрес)
+jurIndex
+string
+Индекс (юридический адрес)
+jurCity
+string
+Город (юридический адрес)
+jurAddress
+string
+Адрес (юридический адрес)
+inn
+string
+ИНН
+kpp
+string
+КПП
+persName
+string
+ФИО контактного представителя
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createJur"
+"params":{
+"name":"ООО Ромашка"
+"nameTrans":"ООО Romashka"
+"resident":true
+"phones1":"+7 930 7654323"
+"phones2":"+7 930 7654323"
+"faxes":"+7 930 7654323"
+"emails":"test@sweb.ru"
+"postIndex":"197376"
+"postCity":"Санкт-Петербург"
+"postAddress":"наб. р. Карповки, д. 5, корп. 3"
+"jurIndex":"197376"
+"jurCity":"Санкт-Петербург"
+"jurAddress":"наб. р. Карповки, д.5, корп.3"
+"inn":"3664069397"
+"kpp":"3664069397"
+"persName":"Иванов Иван Иванович"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"382580048773352.tQzEERoqiJ"
+"result":1
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

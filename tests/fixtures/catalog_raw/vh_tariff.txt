@@ -1,0 +1,339 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+Сайты
+Базы данных
+Бэкапы
+Почта
+SSL
+Тариф
+Нагрузка
+SSH
+Квота
+Crontab
+DDG
+VPS
+Домены
+Партнерская программа
+Оплата и финансы
+Тариф
+объект
+описание
+Тариф
+применяемость
+Виртуальный хостинг
+путь к объекту
+POST https://api.sweb.ru/tariff
+требование к авторизации
+да
+список методов
+index;
+serverInfo.
+index
+метод
+описание
+Текущая информация о тарифе и реальном использовании ресурсов
+возвращаемые значения в свойствах элементов массива
+'info' array Информация о текущем тарифе:
+'plan_id' int ID плана
+'name' string Название плана
+'category' string Категория плана
+'quota' int Доступная квота
+'mail_quota' int Доступная почтовая квота
+'mysql' int Число баз MySQL
+'site' int Число сайтов
+'postgresql' int Число баз PostgeSQL
+'price' int Цена за месяц
+'price_6' int Цена за полгода
+'price_12' int Цена за год
+'duration' int Период автопродления
+'real' array Информация о реально используемых ресурсах:
+'quota' float Текущая квота
+'mail_quota' float Текущая почтовая квота
+'mysql' int Число баз MySQL
+'site' int Число сайтов
+'postgresql' int Число баз PostgeSQL
+'firebird' int Число баз Firebird
+'mailbox' int Число почтовых ящиков
+'realPrice' int Текущая стоимость
+'realDuration' int Текущая настройка автопродления
+'prolongPrice' int Текущая цена автопродления
+'prolongDuration' int Значение настройки продления для тарифа автопродления
+'noHosting' int 1, если не хостинговый тариф
+'prolongChangeDisable' bool Запрещена смена настроек автопродления
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"432527324597397.UkYyqSfeOg"
+"result":[
+{
+"info":{
+"plan_id":7112
+"name":"Ракета"
+"category":"standart"
+"quota":10000
+"mail_quota":0
+"mysql":512
+"site":10
+"postgresql":512
+"price":339
+"price_6":0
+"price_12":3348
+"duration":12
+}
+"real":{
+"quota":"0,00"
+"mail_quota":"0,00"
+"mysql":"0"
+"site":1
+"postgresql":"0"
+"firebird":"0"
+"mailbox":"1"
+"realPrice":339
+"realDuration":1
+"prolongPrice":3348
+"prolongDuration":12
+"noHosting":0
+"prolongChangeDisable":false
+}
+}
+]
+}
+
+serverInfo
+метод
+описание
+Информация о сервере, на котором находится аккаунт пользователя
+возвращаемые значения в свойствах элементов массива
+'os' string Версия ОС
+'apache' string Версия Apache
+'perl' string Версия Perl
+'mysql' string Версия MySQL
+'ip' string IP
+'name' string Название
+'backend' string Версия бэкэнд
+'ruby' string Версия Ruby
+'python' string Версия Python
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"serverInfo"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"984745753154121.dseWNxBVIh"
+"result":[
+{
+"os":"Linux 3.10"
+"apache":"2.2.29"
+"perl":"5.20.2"
+"mysql":"5.7.27"
+"ip":"77.222.40.224"
+"name":"VH293"
+"backend":[
+{
+"type":"php8.0bitrix"
+"port":"8094"
+"descr":"Apache 2.4 + PHP 8.0 Bitrix (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php80bitrix"
+"id":32
+}
+{
+"type":"php8.1"
+"port":"8093"
+"descr":"Apache 2.4 + PHP 8.1 opcache (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php81"
+"id":23
+}
+{
+"type":"php8"
+"port":"8092"
+"descr":"Apache 2.4 + PHP 8 opcache + mod_wsgi python3.8 (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php8"
+"id":22
+}
+{
+"type":"php7.4bitrix"
+"port":"8091"
+"descr":"Apache 2.4 + PHP 7.4 Bitrix (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php74bitrix"
+"id":21
+}
+{
+"type":"php7.4"
+"port":"8090"
+"descr":"Apache 2.4 + PHP 7.4 opcache (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php74"
+"id":12
+}
+{
+"type":"php7.1opc"
+"port":"8089"
+"descr":"Apache 2.2 + PHP 7.1 opcache (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php71opc"
+"id":11
+}
+{
+"type":"php7.3"
+"port":"8088"
+"descr":"Apache 2.2 + PHP 7.3 (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php73"
+"id":10
+}
+{
+"type":"php7.2"
+"port":"8087"
+"descr":"Apache 2.2 + PHP 7.2 (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php72"
+"id":9
+}
+{
+"type":"php7.1"
+"port":"8086"
+"descr":"Apache 2.2 + PHP 7.1 (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php71"
+"id":8
+}
+{
+"type":"php7"
+"port":"8085"
+"descr":"Apache 2.2 + PHP 7 (Актуальная версия)"
+"release_version":"3.0gamma"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php7"
+"id":7
+}
+{
+"type":"php5.6"
+"port":"8084"
+"descr":"Apache 2.2 + PHP 5.6 (Актуальная версия)"
+"release_version":"2.1"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php56"
+"id":6
+}
+{
+"type":"php5.5"
+"port":"8083"
+"descr":"Apache 2.2 + PHP 5.5 (Стабильная версия)"
+"release_version":"2.0"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php55"
+"id":5
+}
+{
+"type":"php5.4"
+"port":"8082"
+"descr":"Apache 2.2 + PHP 5.4 (Стабильная версия)"
+"release_version":"2.0"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php54"
+"id":4
+}
+{
+"type":"php5.3"
+"port":"8081"
+"descr":"Apache 2.2 + PHP 5.3 (Устаревшая версия)"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php53"
+"id":2
+}
+{
+"type":"php5.2"
+"port":"8080"
+"descr":"Apache 2.2 + PHP 5.2 (Устаревшая версия)"
+"php_info":"https://vh293.spaceweb.ru/phpinfo.php52"
+"id":1
+}
+]
+"ruby":""
+"python":""
+}
+]
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

@@ -1,0 +1,661 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Управление VPS
+Бэкапы
+SSL
+Локальная сеть
+IP-адреса
+DBaaS
+Балансировщик
+Облачные бэкапы
+Мониторинг
+Мониторинг. Проверки
+Мониторинг. Контакты
+Домены
+Партнерская программа
+Оплата и финансы
+Ip
+объект
+описание
+IP-адреса
+применяемость
+VPS
+путь к объекту
+POST https://api.sweb.ru/vps/ip
+требование к авторизации
+да
+список методов
+index;
+getAllIpList;
+getOrderInfo;
+addProtected;
+removeProtected;
+updateProtected;
+moveProtected;
+add;
+addLocal;
+removeLocal;
+remove;
+move;
+editPtr;
+getPtr.
+index
+метод
+описание
+Получение информации о IP
+возвращаемые значения в свойствах элементов массива
+'ips' array
+'ip' string IP-адрес
+'gateway' string шлюз
+'netmask' string маска подсети
+'datacenter' int дата центр
+'canBeDeclined' int можно ли отказаться от этого IP
+'ptr' string обратная зона
+'price' int стоимость платного доп. IP на VPSn
+'protected_ips' array
+'ip' string IP-адрес
+'gateway' string шлюзn
+'netmask' string маска подсетиn
+'canBeDeclined' int можно ли отказаться от этого IP
+'ptr' string обратная зонаn
+'price' int стоимость IP на VPSn
+'planId' int ID тарифа
+'limit' int Лимит канала (Mбит)
+'vps' array информация об услуге VPS
+'billingId' string идентификатор услуги VPS
+'currentAction' string|null текущая операция над VPS
+'isEmpty' string 0|1 Если 0, то услуга была проинициализирована, ОС установлена
+'ordered_ip_count' string Количество адресов, заказанных на VPS
+'local_ip' array информация о локальном IP для услуги $billingId
+'ip' string локальный IP-адрес 'mac' string MAC-адрес интерфейса 'mask' string маска подсети ]
+параметры в запросе
+billingId
+string
+идентификатор услуги (в формате login_vps_1)
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{
+"billingId":"vhp****_vps_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"466800285113305.nSYBsYTEmL"
+"result":{
+"ips":[
+{
+"ip":"192.168.122.70"
+"gateway":"192.168.122.1"
+"netmask":"192.168.122.0/24"
+"datacenter":1
+"canBeDeclined":1
+"ptr":"192-168-122-70.vps-ptr.clients.spaceweb.ru."
+"price":140
+}
+]
+"protected_ips":[
+{
+"ip":"127.0.105.44"
+"gateway":"127.0.105.1"
+"netmask":"127.0.105.0/24"
+"canBeDeclined":1
+"ptr":"44.105.0.127.in-addr.arpa."
+"price":6000
+"planId":2
+"limit":50
+}
+]
+"vps_ip":[]
+"local_ip":[]
+"vps":{
+"billingId":"dyasyuc384_vps_1"
+"currentAction":NULL
+"isEmpty":"0"
+"ordered_ip_count":2
+}
+}
+}
+
+getAllIpList
+метод
+описание
+Получение списка всех IP на аккаунте пользователя
+возвращаемые значения в свойствах элементов массива
+'ip' string IP
+'name' string|null Имя VPS, может отсутствовать, если IP не привязан к услуге VPS
+'billingId' string|null Идентификатор услуги 'login_vps_3'
+'datacenter' int id дата-центра
+'gateway' string шлюз
+'netmask' string маска подсети
+'isPrimary' bool является ли IP основным на услуге. false - дополнительные IP
+'allowBeDecline' bool доступна ли функция Отказаться от IP (показать/скрыть элемент)
+'canBeDecline' bool активна ли функция Отказаться от IP (доступность для использования)
+'canBeMove' bool активна ли функция Перенести (доступность для использования)
+'currentAction' string|null текущее действие с VPS (такое же, как current_action у метода vps/ index() )
+'acceptorBillingIds' array перечень realBillingId, на которые можно переместить данный IP
+'name' => 'пользовательское имя vps'
+'billingId' => 'user_vps_2'
+'price' int может быть цена 0, если стоимость IP входит в тариф
+'date' string дата окончания услуги в формате 01.07.2022
+'planId' int|null ID тарифа защищенного IP
+'limit' int|null Лимит канала защищенного IP (Mбит)
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getAllIpList"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"293540454328190.IGwgLgMOJN"
+"result":[
+{
+"ip":"192.168.122.70"
+"name":"dyasyuc384_vps_1"
+"billingId":"dyasyuc384_vps_1"
+"datacenter":1
+"gateway":"192.168.122.1"
+"netmask":"192.168.122.0/24"
+"isPrimary":false
+"allowBeDecline":true
+"canBeDecline":true
+"canBeMove":true
+"currentAction":NULL
+"acceptorBillingIds":[]
+"price":140
+"date":"11.06.2025"
+"limit":NULL
+"planId":NULL
+}
+{
+"ip":"192.168.122.81"
+"name":NULL
+"billingId":NULL
+"datacenter":1
+"gateway":"192.168.122.1"
+"netmask":"192.168.122.0/24"
+"isPrimary":false
+"allowBeDecline":true
+"canBeDecline":true
+"canBeMove":true
+"currentAction":NULL
+"acceptorBillingIds":[
+{
+"name":"dyasyuc384_vps_1"
+"billingId":"dyasyuc384_vps_1"
+}
+]
+"price":140
+"date":"11.06.2025"
+"limit":NULL
+"planId":NULL
+}
+{
+"ip":"127.0.105.44"
+"name":"dyasyuc384_vps_1"
+"billingId":"dyasyuc384_vps_1"
+"datacenter":1
+"gateway":"127.0.105.1"
+"netmask":"127.0.105.0/24"
+"isPrimary":false
+"allowBeDecline":true
+"canBeDecline":true
+"canBeMove":true
+"currentAction":NULL
+"acceptorBillingIds":[]
+"price":6000
+"date":NULL
+"planId":2
+"limit":50
+}
+]
+}
+
+getOrderInfo
+метод
+описание
+Возвращает информацию по лимитам заказов ip
+возвращаемое значение
+'ipOrdersLastDay' int кол-во заказанных обычных IP-адресов за последние сутки
+'dailyIpLimit' int кол-во разрешенных к заказу обычных IP-адресов за сутки
+'protectedIpOrdersLastDay' int кол-во заказанных защищенных IP-адресов за последние сутки
+'dailyProtectedIpLimit' int кол-во разрешенных к заказу защищенных IP-адресов за сутки
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getOrderInfo"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"999895205866910.NfnJHKzmIn"
+"result":{
+"ipOrdersLastDay":0
+"dailyIpLimit":7
+"protectedIpOrdersLastDay":0
+"dailyProtectedIpLimit":7
+}
+}
+
+addProtected
+метод
+описание
+Добавляет защищенный IP на VPS
+возвращаемое значение
+true - если операция прошла успешно, ошибка 'Неврный тарифный план для защищенного IP' - ошибка в указании id тарифа
+параметры в запросе
+billingId
+string
+Идентификатор услуги (в формате login_vps_number)
+planIds
+array
+ID тарифов защищенных IP
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"addProtected"
+"params":{
+"billingId":"dyasyuc584_vps_1"
+"planIds":[
+2
+3
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"310586818657815.LLserffivS"
+"result":true
+}
+
+removeProtected
+метод
+описание
+Удаляет защищенный IP
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+ip
+string
+Защищенный IP адрес
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeProtected"
+"params":{
+"removeProtected":"127.0.105.54"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"645230777057787.LcqPALZorM"
+"result":false
+}
+
+updateProtected
+метод
+описание
+Изменяет тариф защищенного IP
+возвращаемое значение
+true - успешно, false - ошибка
+параметры в запросе
+ip
+string
+Защищенный IP адрес
+planId
+integer
+ID нового тарифа защищенного IP
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"updateProtected"
+"params":{
+"ip":"127.0.105.44"
+"planId":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"941810704201606.cmugqXOQbo"
+"result":true
+}
+
+moveProtected
+метод
+описание
+Перемещает между VPS или открепляет/прикрепляет от/к VPS защищенный IP
+возвращаемое значение
+true - успешно, false - ошибка
+параметры в запросе
+ip
+string
+защищенный IP адрес
+billingId
+string
+Идентификатор услуги, null - открепить услугу
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"moveProtected"
+"params":{
+"ip":"127.0.105.54"
+"billingId":"dyasyuc584_vps_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"070540722001899.tbmTlHqnDR"
+"result":true
+}
+
+add
+метод
+описание
+Добавить необходимое количество доп. IP на VPS
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+billingId
+string
+идентификатор услуги
+number
+integer
+кол-во добавляемых адресов
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"add"
+"params":{
+"billingId":"dyasyuc584_vps_1"
+"number":"1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"173803480058388.PFGnnFsKhR"
+"result":1
+}
+
+addLocal
+метод
+описание
+Подключение VPS к локальной сети
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+billingId
+string
+идентификатор услуги
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"addLocal"
+"params":{
+"billingId":"dyasyuc584_vps_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"151173727553534.mCMKWDfxEA"
+"result":1
+}
+
+removeLocal
+метод
+описание
+Удаление локального IP
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+billingId
+string
+идентификатор услуги
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeLocal"
+"params":{
+"billingId":"dyasyuc584_vps_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"572130128002310.wIvwLdZVNK"
+"result":1
+}
+
+remove
+метод
+описание
+Удаление IP. Нельзя удалять связанный IP передавая при этом пустой $billingId.
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+billingId
+string
+идентификатор услуги - для удаления несвязанных с услугой IP должна быть передана пустая строка
+ip
+string
+ip адрес
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"remove"
+"params":{
+"billingId":"dyasyuc584_vps_1"
+"ip":"127.0.105.54"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"635424357833343.nuPNLrxVdG"
+"result":1
+}
+
+move
+метод
+описание
+Перемещение IP между услугами VPS и прикрепление/открепление IP от услуги VPS
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+ip
+string
+ip адрес
+billingId
+string
+идентификатор услуги, на которую нужно перенести данный IP. Если null, то IP будет откреплен от услуги
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"move"
+"params":{
+"ip":"127.0.105.54"
+"billingId":"dyasyuc584_vps_1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"361924933929113.vEuMpQDIRm"
+"result":1
+}
+
+editPtr
+метод
+описание
+Редактирование PTR
+возвращаемое значение
+1 - успешно, 0 - не успешно
+параметры в запросе
+ip
+string
+ip адрес
+ptr
+string
+обратная зона
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"editPtr"
+"params":{
+"ip":"127.0.105.54"
+"ptr":"192-168-122-192.vps-ptr.clients.spacewb.ru."
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"162538316500895.UEInPtsryE"
+"result":1
+}
+
+getPtr
+метод
+описание
+Получение обратной зоны для IP-адреса
+возвращаемое значение
+PTR-запись (обратная DNS-зона), null - если IP не привязан к услуге
+параметры в запросе
+ip
+string
+ip адрес
+тип данных в ответе
+string
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPtr"
+"params":{
+"ip":"127.0.105.54"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"598307266339748.LCYVdBJaJW"
+"result":"192-168-122-192.vps-ptr.clients.spacewb.ru."
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

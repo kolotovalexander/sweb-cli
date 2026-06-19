@@ -1,0 +1,554 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Домены
+Партнерская программа
+Оплата и финансы
+Оплата и финансы
+Pay
+объект
+описание
+Оплата
+применяемость
+Оплата и финансы
+путь к объекту
+POST https://api.sweb.ru/pay
+требование к авторизации
+да
+список методов
+index;
+isAutopaymentEnable;
+getPayRecommendations;
+getRecommendationTotalCost;
+getUpcomingPaymentsVh;
+changeDeferment;
+getRemainsDate;
+getRemainsDays;
+getBalance;
+getActiveReserves.
+index
+метод
+описание
+Информация о балансе
+возвращаемые значения в свойствах элементов массива
+'real_balance' float Реальные деньги
+'bonus_balance' float Бонусные деньги
+'cloud_balance' float Деньги на услуги cloud
+'other_balance' float Деньги на другие услуги
+'cloud_balance_view' float Сумма для отображения для баланса cloud
+'other_balance_view' float Сумма для отображения для баланса на другие услуги
+'credit_balance' float Общий долг
+'credit_cloud_balance' float Долг по услугам cloud
+'credit_other_balance' float Долг услугам other
+'type' int Тип биллинга
+'multiple_balance_enabled' bool Режим нескольких балансов (true - включен)
+'auto_payment_enable' int Подключен ли автоплатеж
+'isAutopaymentEnable' int Доступны ли автоплатежи
+'domainBonuses' int Количество доменных бонусов
+'status' string Статус аккаунта
+'blockInfo' string Причина блокировки аккаунта
+'blockedMoney' float Заблокированные деньги
+'deferment' ('show' показывать отсрочку, 'value' дней отсрочки)
+'edgeDate' string Дата с которой доступны документы
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"968677146894103.VXsROqiYCw"
+"result":[
+{
+"balance":{
+"real_balance":11886
+"bonus_balance":0
+"vat_balance":{
+"2":"11886.0000"
+}
+"credit_balance":0
+"type":1
+"cloud_balance":11886
+"other_balance":11886
+"cloud_balance_view":11886
+"other_balance_view":0
+}
+"auto_payment_enable":0
+"isAutopaymentEnable":1
+"domainBonuses":7
+"status":"active"
+"blockInfo":{
+"days_date":"25.04.2032"
+"days":2274
+"days_word":"дня"
+}
+"blockedMoney":36033
+"deferment":{
+"show":false
+"value":0
+}
+"edgeDate":"2024-08-30"
+}
+]
+}
+
+isAutopaymentEnable
+метод
+описание
+Включен или нет автоплатеж на аккаунте
+возвращаемое значение
+true - включен, false - выключен
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"isAutopaymentEnable"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"152298773813305.kUknqIUTKI"
+"result":false
+}
+
+getPayRecommendations
+метод
+описание
+Получение рекомендаций к оплате
+возвращаемые значения в свойствах элементов массива
+'recommended_for_pay' array Массив рекомендаций
+'recommended_for_pay_balance' массив рекомендаций по балансу
+'exist_domain_bonus' int Количество доменных бонусов
+'total_frp_balance' int Реальный баланс
+'tariff_domain_bonus' int Бонусы за оплату тарифа
+'tariff_domain_bonus_tld' int Бонусы на конкретные зоны
+'domain_bonuses_by_tld' array Детализация по бонусам на конкретные зоны
+параметры в запросе
+addBalanceRecommendations
+boolean
+true - отображать рекомендации по пополнению баланса, false - не отображать
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPayRecommendations"
+"params":{
+"addBalanceRecommendations":"false"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"646995935248921.RikKRewGMR"
+"result":[
+{
+"recommended_for_pay":[
+{
+"id":1
+"name":"Домен test32132.ru (1 год)"
+"date":"не зарегистрирован"
+"cost":175
+}
+]
+"recommended_for_pay_balance":[]
+"exist_domain_bonus":0
+"total_frp_balance":2800
+"tariff_domain_bonus":0
+"tariff_domain_bonus_tld":0
+"domain_bonuses_by_tld":{
+"any":0
+}
+}
+]
+}
+
+getRecommendationTotalCost
+метод
+описание
+Возвращает полную сумму, рекомендованную к оплате
+возвращаемое значение
+Полная сумма, рекомендованная к оплате
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getRecommendationTotalCost"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"743019763735410.GlQLvEkVBt"
+"result":949
+}
+
+getUpcomingPaymentsVh
+метод
+описание
+Возвращает информацию о предстоящих платежах для пользователей VH
+возвращаемые значения в свойствах элементов массива
+'name' string Название услуги
+'cost' int Стоимость
+'cost_str' string Стоимость строчкой
+'action' int (1 - если доступна регистрация за бонус, 0 - недоступна)
+Для не новых аккаунтов или новых с измененным первым заказов выводим рекомендации
+Возвращаемые значения в элементах массива
+'id' int Идентификатор рекомендации
+'name' string Название
+'date' string Дата
+'cost' int Цена
+'cost_str' string Цена в виде 100 р.
+'entity_type' string Тип услуги
+'action' int (по умолчанию 0)
+'checkbox_available' int Доступен ли чекбокс выбора (1 - доступен, 0 - не доступен)
+'service_id' string Идентификатор услуги
+'vat_type' string Тип налога
+'vat_name' string НДС
+'vat_value' int Ставка НДС
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getUpcomingPaymentsVh"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"336942092489989.AZtnFNvqaK"
+"result":[
+{
+"id":1
+"name":"Домен test526.ru (1 год)"
+"date":"не зарегистрирован"
+"cost":0
+"cost_str":"0 руб. (по акции)"
+"entity_type":"domain"
+"action":0
+"checkbox_available":0
+"service_id":"dyasyuc794_domain_1"
+"vat_type":"other"
+"vat_name":"НДС 22%"
+"vat_value":"22"
+"ready_for_bonus":1
+"base_cost":"175"
+"base_cost_str":"175 руб."
+"bonus_cost":0
+"bonus_cost_str":"0 руб. (по акции)"
+"tld":"ru"
+}
+{
+"id":2
+"name":"Домен test865.ru (1 год)"
+"date":"не зарегистрирован"
+"cost":175
+"cost_str":"175 руб."
+"entity_type":"domain"
+"action":0
+"checkbox_available":1
+"service_id":"dyasyuc794_domain_2"
+"vat_type":"other"
+"vat_name":"НДС 22%"
+"vat_value":"22"
+"ready_for_bonus":1
+"base_cost":"175"
+"base_cost_str":"175 руб."
+"bonus_cost":0
+"bonus_cost_str":"0 руб. (по акции)"
+"tld":"ru"
+}
+{
+"id":3
+"name":"Лечение антивирусом сайта dyasyuc794 (1 мес.)"
+"date":"19.02.2026"
+"cost":199
+"cost_str":"199 р."
+"entity_type":"antivirus"
+"action":0
+"checkbox_available":0
+"type":"antivirus"
+"service_id":"dyasyuc794_antivirus_dyasyuc794"
+"vat_type":"other"
+"vat_name":"НДС 22%"
+"vat_value":"22"
+}
+{
+"id":4
+"name":"Лечение антивирусом сайта Сайт 2 (1 мес.)"
+"date":"19.02.2026"
+"cost":199
+"cost_str":"199 р."
+"entity_type":"antivirus"
+"action":0
+"checkbox_available":0
+"type":"antivirus"
+"service_id":"dyasyuc794_antivirus_105875"
+"vat_type":"other"
+"vat_name":"НДС 22%"
+"vat_value":"22"
+}
+{
+"id":5
+"name":"SEO и реклама: test526.ru"
+"date":"остановлена"
+"cost":5510
+"cost_str":"5510 р."
+"entity_type":"seo"
+"action":0
+"checkbox_available":1
+"service_id":"dyasyuc794_seo_5"
+"vat_type":"other"
+"vat_name":"НДС 22%"
+"vat_value":"22"
+}
+]
+}
+
+changeDeferment
+метод
+описание
+Включить/выключить отсрочку
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+turnOn
+boolean
+true - включить, false - выключить
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"changeDeferment"
+"params":{
+"turnOn":"false"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"896120482850506.jmTmJapcub"
+"result":1
+}
+
+getRemainsDate
+метод
+описание
+Дата, до которой хватит денег на счету
+возвращаемое значение
+'d.m.Y'
+тип данных в ответе
+string
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getRemainsDate"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"088689529830205.fNduDmwXnW"
+"result":"01.10.2023"
+}
+
+getRemainsDays
+метод
+описание
+Количество дней до блокировки
+возвращаемое значение
+Количество дней до блокировки
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getRemainsDays"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"364910463680282.jVsljRGRFp"
+"result":15
+}
+
+getBalance
+метод
+описание
+Информация о балансе
+возвращаемые значения в свойствах элементов массива
+'real_balance' float Реальные деньги
+'bonus_balance' float Бонусные деньги
+'cloud_balance' float Деньги на услуги cloud
+'other_balance' float Деньги на другие услуги
+'cloud_balance_view' float Сумма для отображения для баланса cloud
+'other_balance_view' float Сумма для отображения для баланса на другие услуги
+'credit_balance' float Общий долг
+'credit_cloud_balance' float Долг по услугам cloud
+'credit_other_balance' float Долг услугам other
+'type' int Тип биллинга
+'multiple_balance_enabled' bool Режим нескольких балансов (true - включен)
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getBalance"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"759373034218995.LmvysDoOyu"
+"result":[
+{
+"real_balance":1544
+"bonus_balance":0
+"vat_balance":{
+"4":"1492.0000"
+"5":"52.0000"
+}
+"credit_balance":0
+"type":1
+"multiple_balance_enabled":true
+"cloud_balance":1492
+"other_balance":52
+"cloud_balance_view":1492
+"other_balance_view":52
+}
+]
+}
+
+getActiveReserves
+метод
+описание
+Детальная информация о заблокированных средствах
+возвращаемые значения в свойствах элементов массива
+'charge' float Остаток заблокированных средств
+'type' string Тип услуги
+'balance_type' string Тип налога баланса
+'info' Информация о блокировке
+'title' string Название услуги
+'endDate' string Дата окончания блокировки
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getActiveReserves"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"217154118380808.BvTztifBsk"
+"result":[
+{
+"charge":2368.74
+"info":{
+"title":"Тариф «‎Взлёт на 1 год»"
+"endDate":"2027-01-20"
+}
+"type":"tariff"
+"balance_type":"cloud"
+}
+{
+"charge":"3120.00"
+"info":{
+"title":"Другое"
+"endDate":NULL
+}
+"type":"other"
+"balance_type":"other"
+}
+]
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

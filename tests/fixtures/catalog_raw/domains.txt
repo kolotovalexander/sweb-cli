@@ -1,0 +1,933 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Домены
+Домены
+Доменные бонусы
+Доменные персоны
+DNS
+Партнерская программа
+Оплата и финансы
+Domains
+объект
+описание
+Операции с доменами и поддоменами
+применяемость
+Домены
+путь к объекту
+POST https://api.sweb.ru/domains
+требование к авторизации
+да
+список методов
+index;
+getSubdomains;
+getDomainInfo;
+regAvailable;
+getAvailablePackages;
+regList;
+reg;
+move;
+moveList;
+changeProlong;
+changeProlongList;
+remove;
+removeList;
+prolong;
+prolongList;
+priceForTrasfer;
+priceForRegistration;
+removeSubdomain;
+createSubdomain;
+setRedirectVh;
+getRedirectVh.
+index
+метод
+описание
+Информация о доменах пользователя
+возвращаемые значения в свойствах элементов массива
+'fqdn' string Закодированное название домена
+'fqdn_readable' string Читаемое название домена
+'fqdnList' string Закодированные названия доменов из пакета доменов
+'fqdnReadableList' string Читаемые названия доменов из пакета доменов
+'docroot' string Домашняя директория
+'fqdn_tech' string Технический домен
+'fqdnTechList' string Список технических доменов для пакета доменов
+'is_available' int 1, если пакет доменов доступен для регистрации
+'in_queue' int 1, если идет операция над доменом
+'order_package_id' int Номер заказа для пакета доменов
+'subdomains' array Поддомены:
+'docroot' string Домашняя директория поддомена
+'machine' string Закодированное название поддомена
+'machine_readable' string Читаемое название поддомена
+'siteAlias' string Название сайта в ПУ
+'fqdn' string Полное закодированное название поддомена с доменом
+'fqdn_readable' string Читаемое полное название поддомена с доменом
+'parent_fqdn' string Закодированное название домена, совпадает с 'fqdn'
+'parent_fqdn_readable' string Читаемое название домена, совпадает с 'fqdn_readable'
+'reg_price' float Цена регистрации
+'bonus_available' int 1, если можно зарегистрировать за бонусы
+'siteAlias' string Название сайта в ПУ
+параметры в запросе
+orderField
+string
+тип сортировки
+orderDirect
+string
+направление сортировки
+type
+string
+тип доменов ('all' - все домены; 'sweb' - только sweb; 'free' - свободные; 'other' - все остальные)
+filter
+string
+фильтр по названию домена
+page
+integer
+страница
+perPage
+integer
+количество на странице
+showPackages
+boolean
+выводить или нет пакеты доменов на аккаунте
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{
+"orderField":"fqdn_readable"
+"orderDirect":"ASC"
+"type":"all"
+"filter":"test"
+"page":1
+"perPage":20
+"showPackages":false
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"017273428562550.eKfxTcuKkY"
+"result":[
+{
+"fqdn":"test549849.ru"
+"fqdn_readable":"test549849.ru"
+"siteAlias":"default"
+"docroot":"/home/i/innamaly76"
+"fqdn_tech":"test549849.ru.swtest.ru"
+"subdomains":[
+{
+"docroot":"/home/i/innamaly76"
+"machine":"*"
+"machine_readable":"*"
+"siteAlias":"default"
+"fqdn":"*.test549849.ru"
+"fqdn_readable":"*.test549849.ru"
+"parent_fqdn":"test549849.ru"
+"parent_fqdn_readable":"test549849.ru"
+}
+]
+"reg_price":199
+"bonus_available":false
+}
+]
+}
+
+getSubdomains
+метод
+описание
+Список поддоменов домена
+возвращаемые значения в свойствах элементов массива
+'value' string Закодированное название поддомена
+'name' string Читаемое название поддомена
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getSubdomains"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"479204893896868.CvdoWvkueA"
+"result":[
+{
+"value":"*.test549849.ru"
+"name":"*.test549849.ru"
+}
+]
+}
+
+getDomainInfo
+метод
+описание
+Полная информация о домене
+возвращаемые значения в свойствах объекта
+'is_active_task' int Выполняется операция над доменом
+'autoreg' int Включена авторегистрация
+'is_taken' int Занят
+'registrar' string Регистратор
+'is_our' int Под нашим управлением
+'expired' string Дата окончания регистрации
+'can_prolong' int Можно продить сейчас
+'prolong_price' int Стоимость продления
+'prolong_by_bonus' bool Можно ли продлить за бонусы
+'prolong_confirm' null|array Информация о продлении:
+'domain' string Читаемое название домена
+'confirm' bool Выводить или нет диалог с подтверждением операции продления
+'price' int Стоимость продления
+'link' string|null URL для ссылки на страницу с дополнительной информацией
+'reg_price' int Стоимость регистрации
+'transfer_price' int Стоимость трансфера
+'autoprolong' string Тип автопродления
+'docRoot' int Домашняя директория
+'siteAlias' string Название сайта
+'bonus_available' bool Можно ли зарегистрировать за бонусы
+'transferLink' string Ссылка на трансфер
+'redirectUrl' string Адрес установленного редиректа
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getDomainInfo"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"036502053550336.JXRsqsQzQY"
+"result":{
+"is_active_task":0
+"autoreg":0
+"is_taken":0
+"registrar":NULL
+"is_our":0
+"expired":""
+"can_prolong":0
+"prolong_price":0
+"prolong_by_bonus":true
+"prolong_confirm":{
+"domain":"test549849.ru"
+"confirm":false
+"price":399
+"link":NULL
+}
+"reg_price":199
+"transfer_price":-1
+"autoprolong":"no"
+"docRoot":"/home/i/innamaly76"
+"siteAlias":"default"
+"bonus_available":true
+"transferLink":NULL
+"redirectUrl":NULL
+}
+}
+
+regAvailable
+метод
+описание
+Предварительная проверка на возможность регистрации домена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+payType
+string
+тип оплаты
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"regAvailable"
+"params":{
+"domain":"test549849.ru"
+"payType":"balance"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"156863110790604.HkckLkIGEi"
+"result":1
+}
+
+getAvailablePackages
+метод
+описание
+Проверяет возможность регистрации пакета для доменов, если пакет доступен, то добавляет его на аккаунт и возвращает объект с order_package_id - ID по которому его можно зарегистрировать
+возвращаемые значения в свойствах элементов массива
+'id' int ID пакета
+'name_readable' string Название пакета
+'price' int Акционная цена
+'price2' int Обычная цена
+'priority' int Приоритет для отображения
+'available' bool Доступен или нет для заказа
+'domains' Домены из пакета:
+'name' string Закодированное имя
+'name_readable' string Читаемое имя
+'order_package_id' int Номер заказа пакета
+параметры в запросе
+domains
+array
+домены
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getAvailablePackages"
+"params":{
+"domains":"testswebinnna.ru, testswebinnna.shop"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"795829239275669.eKAhybMZgI"
+"result":[
+{
+"id":"3"
+"name_readable":".ru+.shop"
+"price":"249"
+"price2":"398"
+"priority":"20"
+"available":true
+"domains":[
+{
+"name":"testswebinnna.ru"
+"name_readable":"testswebinnna.ru"
+}
+{
+"name":"testswebinnna.shop"
+"name_readable":"testswebinnna.shop"
+}
+]
+"order_package_id":696
+}
+]
+}
+
+regList
+метод
+описание
+Зарегистрировать список доменов
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domains
+array
+домены
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"regList"
+"params":{
+"domains":"testswebinnna.ru, testswebinnna.shop"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"825458918313465.ImsQcmzdrS"
+"result":1
+}
+
+reg
+метод
+описание
+Регистрация домена на аккаунте
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+payType
+string
+тип как будет оплачен домен ('balance' - деньги, 'bonus' - бонусы)
+domPerson
+integer
+ID доменной персоны
+prolongType
+string
+тип продления ('none', 'bonus_money', 'manual')
+autoReg
+integer
+авторегистрация
+dir
+string
+относительная директория сайта
+idShield
+boolean
+сокрытие Whois
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"reg"
+"params":{
+"domain":"test549849.ru"
+"payType":"balance"
+"domPerson":359687
+"prolongType":"bonus_money"
+"autoReg":0
+"dir":"/тест"
+"idShield":false
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"252529541335418.NWSrLzvwhl"
+"result":1
+}
+
+move
+метод
+описание
+Добавление домена на аккаунт
+возвращаемое значение
+1 - успешно, ExtendedResult (содержащий в data массив ошибок в формате [fqdn: string, error: string]) - ошибка
+параметры в запросе
+domain
+string
+домен
+prolongType
+string
+тип продления ('no', 'bonus_money', 'manual')
+dir
+string
+домашняя директория (не обязательное поле)
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"move"
+"params":{
+"domain":"test549849.ru"
+"prolongType":"bonus_money"
+"dir":"/тест"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"160328093924824.ORanxQAavh"
+"result":1
+}
+
+moveList
+метод
+описание
+Добавление существующих доменов на аккаунт
+возвращаемое значение
+1 - успешно, ExtendedResult (содержащий в data массив ошибок в формате [fqdn: string, error: string]) - ошибка
+параметры в запросе
+domains
+array
+массив доменов: [['fqdn' : 'имя домена', 'prolongType' : 'тип продления ('no', 'manual', 'bonus_money')', 'dir' : 'домашняя директория (не обязательное поле)']]
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"moveList"
+"params":{
+"domains":[
+{
+"fqdn":"example.com"
+"prolongType":"manual"
+"dir":"/home/example"
+}
+{
+"fqdn":"test.com"
+"prolongType":"bonus_money"
+"dir":"/home/test"
+}
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"914419051100848.sNbmFniWtY"
+"result":1
+}
+
+changeProlong
+метод
+описание
+Изменение настроек автопродления
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+prolongType
+string
+тип продления ('none', 'bonus_money', 'manual')
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"changeProlong"
+"params":{
+"domain":"test549849.ru"
+"prolongType":"bonus_money"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"551070423508792.aNyHQnOAMj"
+"result":1
+}
+
+changeProlongList
+метод
+описание
+Массовая смена типа автопродления
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domains
+array
+массив массивов: [['domain' : 'имя домена', 'prolongType' : 'тип продления ('no' - не продлевать, 'manual' - вручную клиентом, 'bonus_money' - продлевать за ДБ)']]
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"changeProlongList"
+"params":{
+"domains":[
+{
+"domain":"example.com"
+"prolongType":"bonus_money"
+}
+{
+"domain":"test.com"
+"prolongType":"bonus_money"
+}
+]
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"894852437027647.CctYFaiBNw"
+"result":1
+}
+
+remove
+метод
+описание
+Удаление домена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"remove"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"970459597044487.JNUWcQgZyS"
+"result":1
+}
+
+removeList
+метод
+описание
+Массовое удаление доменов
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domains
+array
+домены
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeList"
+"params":{
+"domains":"testswebinnna.ru, testswebinnna.shop"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"102406137968490.dynUCSQsFY"
+"result":1
+}
+
+prolong
+метод
+описание
+Продление домена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+payType
+string
+тип оплаты
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"prolong"
+"params":{
+"domain":"test549849.ru"
+"payType":"balance"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"964443176954091.nuZsTAFnuq"
+"result":1
+}
+
+prolongList
+метод
+описание
+Массовое продление доменов
+возвращаемые значения в свойствах объекта
+'code' int индентификатор
+'message' сообщение об успешном продлении
+'data' date дата отправки заявки
+параметры в запросе
+domains
+array
+домены
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"prolongList"
+"params":{
+"domains":"testswebinnna.ru, testswebinnna.shop"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"361502255099805.XdWOCmKUDE"
+"result":{
+"extendedResult":{
+"code":1
+"message":"Выбранные домены успешно продлены"
+"data":[]
+}
+}
+}
+
+priceForTrasfer
+метод
+описание
+Можно ли сделать трансфер домена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"priceForTrasfer"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"648752494108058.DBHQJVZsbN"
+"result":1
+}
+
+priceForRegistration
+метод
+описание
+Стоимость регистрации домена
+возвращаемое значение
+стоимость регистрации домена
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+string
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"priceForRegistration"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"565355014626584.kARWDrYLkk"
+"result":199
+}
+
+removeSubdomain
+метод
+описание
+Удаление поддомена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+machine
+string
+поддомен
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeSubdomain"
+"params":{
+"domain":"test549849.ru"
+"machine":"test1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"803950819979533.nTZEmrQabK"
+"result":1
+}
+
+createSubdomain
+метод
+описание
+Добавление поддомена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+machine
+string
+поддомен
+dir
+string
+директория сайта
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createSubdomain"
+"params":{
+"domain":"test549849.ru"
+"machine":"test1"
+"dir":"/тест"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"475871477394518.efRZZBKdbh"
+"result":1
+}
+
+setRedirectVh
+метод
+описание
+Установка переадресации для домена
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+redirect
+string
+URL редиректа
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"setRedirectVh"
+"params":{
+"domain":"test549849.ru"
+"setRedirectVh":"https://testredirect.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"137747310071612.QlllDwjVaH"
+"result":1
+}
+
+getRedirectVh
+метод
+описание
+Возвращает переадресацию для домена
+возвращаемое значение
+возвращает переадресацию для домена (URL редиректа)
+параметры в запросе
+domain
+string
+домен
+тип данных в ответе
+string
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getRedirectVh"
+"params":{
+"domain":"test549849.ru"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"200001014202413.psACbDRZsq"
+"result":"https://testgetredirect.ru"
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

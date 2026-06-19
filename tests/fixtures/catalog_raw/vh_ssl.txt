@@ -1,0 +1,518 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+Сайты
+Базы данных
+Бэкапы
+Почта
+SSL
+Тариф
+Нагрузка
+SSH
+Квота
+Crontab
+DDG
+VPS
+Домены
+Партнерская программа
+Оплата и финансы
+SSL
+объект
+описание
+SSL для виртуального хостинга
+применяемость
+Виртуальный хостинг
+путь к объекту
+POST https://api.sweb.ru/vh/ssl
+требование к авторизации
+да
+список методов
+index;
+getOrderList;
+download;
+editAutoprolong;
+removeCertificate;
+getProlongInfo;
+prolongCertificate;
+installLetsEncrypt.
+index
+метод
+описание
+Возвращает список сертификатов пользователя
+возвращаемые значения в свойствах объекта
+'list' array список сертификатов, со следующими свойствами:
+'id' int ID сертификата
+'status' string Статус
+'ip' string|null IP (только для VH)
+'domain' string Домен
+'name' string Название
+'valid_to' string Дата действия
+'prolong_available' int Доступно продление
+'autoprolong' bool Включено автопродление
+'autoprolongAllowed' bool Доступно автопродление
+'autoprolongAddition' array Дополнительная информация по автопродлению:
+'id' int ID сертификата
+'name' string Сокращенное название сертификата
+'full_name' string Полное название сертификата
+'price' int Стоимость продления
+'filterInfo' array Информация о странице
+'page' int номер текущей страницы
+'perPage' int кол-во элементов на странице (20 по умолчанию)
+'orderField' string название поля для сортировки ('id', 'valid_to', 'fqdn', 'status', 'ip')
+'orderDirect' string тип сортировки (asc - прямая; desc - обратная)
+'totalCount' int общее кол-во
+параметры в запросе
+page
+integer
+страница (с 1-й)
+perPage
+integer
+количество записей на странице
+orderField
+string
+поле для сортировки: 'id', 'valid_to', 'fqdn', 'status', 'ip'
+orderDirect
+string
+направление сортировки: 'asc' или 'desc'
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{
+"page":1
+"perPage":20
+"orderField":"id"
+"orderDirect":"desc"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"305065839760019.vZOwqpoDFC"
+"result":{
+"list":[
+{
+"id":"525686"
+"status":"waiting"
+"ip":"sni"
+"domain":"mysite.ru"
+"name":NULL
+"valid_to":NULL
+"prolong_available":0
+"autoprolong":false
+"autoprolongAllowed":false
+"autoprolongAddition":NULL
+}
+{
+"id":"466893"
+"status":"issued"
+"ip":"sni"
+"domain":"mysite.ru"
+"name":"Let's Encrypt"
+"valid_to":"2023-01-23"
+"prolong_available":0
+"autoprolong":true
+"autoprolongAllowed":false
+"autoprolongAddition":NULL
+}
+]
+"filterInfo":{
+"page":1
+"perPage":20
+"orderField":"id"
+"orderDirect":"desc"
+"totalCount":6
+}
+}
+}
+
+getOrderList
+метод
+описание
+Получение списка сертификатов доступных для заказа
+возвращаемые значения в свойствах элементов массива
+'id' int ID сертификата
+'name' string Название
+'type' string Тип
+'advantage_text' string Описание
+'persons' array Для каких доменных персон
+'advantages' string[] Описание по-строчно
+'periods' array Периоды
+'prices' array|null Цены
+'prices_old' array|null Старые цены
+'autoprolongAddition' array|null Дополнительная информация по автопродлению
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getOrderList"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"794737469314409.jNKixxipvs"
+"result":[
+{
+"id":"12"
+"name":"GlobalSign AlphaSSL"
+"type":"dv"
+"advantage_text":"Подтверждает домен"
+"persons":[
+"u"
+"f"
+"ip"
+]
+"advantages":[
+"для <b>юр.</b>/<b>физ.</b> <b>лиц</b> и <b>ИП</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$10K</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":0
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"7"
+"name":"GlobalSign DomainSSL"
+"type":"dv"
+"advantage_text":"Подтверждает домен"
+"persons":[
+"u"
+"f"
+"ip"
+]
+"advantages":[
+"для <b>юр.</b>/<b>физ.</b> <b>лиц</b> и <b>ИП</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$10K</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"4100.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+]
+}
+
+download
+метод
+описание
+Возвращает архив с файлами сертификата
+возвращаемые значения в свойствах элементов массива
+'mimetype' string MIME-тип данных (application/zip;base64)
+'metadata' array мета-данные
+'content' string содержимое в base64
+'name' string название файла
+параметры в запросе
+id
+integer
+идентификатор сертификата
+password
+string
+пароль от аккаунта
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"download"
+"params":{
+"id":466893
+"password":"......."
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"664558637761883.uJNkDxbonQ"
+"result":{
+"mimetype":"application/zip;base64"
+"metadata":[]
+"content":"......"
+"name":"my_cert.zip"
+}
+}
+
+editAutoprolong
+метод
+описание
+Изменение режима автопродления сертификата
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+certificateId
+integer
+идентификатор сертификата
+autoprolong
+boolean
+автопроделние
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"editAutoprolong"
+"params":{
+"id":466893
+"autoprolong":true
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"050178100201900.IfIbPYuyMo"
+"result":1
+}
+
+removeCertificate
+метод
+описание
+Удаляет сертификат
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+certificateId
+integer
+идентификатор сертификата
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeCertificate"
+"params":{
+"id":466893
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"078421997083980.mYyggsdqFe"
+"result":1
+}
+
+getProlongInfo
+метод
+описание
+Получение информации о вариантах продления сертификата
+возвращаемые значения в свойствах объекта
+'currentCertificateId' int Идентификатор сертификата
+'orderData' array Информация для заказа:
+'domain' string Домен
+'sub_domain' string|null Доддомен
+'person_id' string ID персоны
+'mailbox' string Почтовый ящик
+'company_link' string Ссылка на компанию
+'nic_customer_id' string ID клиента
+'auth_type' string Тип аутентификации
+'nic_order_id' string|null ID заказа
+'is_machine' string Поддомен (N - если отсутствует)
+'prices' array Цены:
+'12' string стоимость за год
+'ids' array ID сертификатов
+'title' string Название
+'isFreeCertificate' bool Флаг бесплатного сертификата
+параметры в запросе
+certificateId
+integer
+идентификатор сертификата
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getProlongInfo"
+"params":{
+"id":466893
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"215644265178193.SjMwBCbhuH"
+"result":{
+"currentCertificateId":348397
+"orderData":{
+"domain":"testetste.com"
+"sub_domain":NULL
+"person_id":"359688"
+"mailbox":"admin@dfhbvjd.org.ru"
+"company_link":""
+"nic_customer_id":"777"
+"auth_type":"dns"
+"nic_order_id":NULL
+"is_machine":"N"
+}
+"prices":{
+"12":"4100.00"
+}
+"ids":{
+"12":"27"
+}
+"title":"GlobalSign DomainSSL"
+"isFreeCertificate":false
+}
+}
+
+prolongCertificate
+метод
+описание
+Продлевает сертификат
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+currentCertificateId
+integer
+текущий сертификат
+certificateProlongId
+integer
+новый сертификат
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"prolongCertificate"
+"params":{
+"id":466893
+"certificateProlongId":987234
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"847539828906805.LhqgiaDbRb"
+"result":1
+}
+
+installLetsEncrypt
+метод
+описание
+Установка сертификата LetsEncrypt
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+domain
+string
+домен
+virtdom
+string
+поддомен
+ip
+string
+ip
+wildcard
+integer
+wildcard-сертификат или нет
+challenge
+string
+тип подтверждения ('acme' , 'dns')
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"installLetsEncrypt"
+"params":{
+"domain":"mysite.ru"
+"virtdom":"poddomen.mysite.ru"
+"ip":"sni"
+"wildcard":0
+"challenge":"dns"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"074532272189930.aZwyFxtWxh"
+"result":1
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

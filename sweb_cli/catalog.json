@@ -1,0 +1,5484 @@
+{
+  "source": "https://apidoc.sweb.ru",
+  "base": "https://api.sweb.ru",
+  "sections": [
+    {
+      "section": "sites",
+      "path": "https://api.sweb.ru/sites",
+      "auth": true,
+      "titles": [
+        "Сайты"
+      ],
+      "description": "Работа с сайтами",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Список всех сайтов на аккаунте пользователя",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "страница (с 1-й)"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "количество на странице"
+            },
+            {
+              "name": "filter",
+              "type": "string",
+              "desc": "фильтр по названию сайта или домену"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":20\n\"filter\":\"САЙТ\"\n}\n}"
+        },
+        {
+          "name": "getSiteInfo",
+          "description": "Получение подробной информации о сайте",
+          "params": [
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "директория сайта"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getSiteInfo\"\n\"params\":{\n\"docRoot\":\"/dir\"\n}\n}"
+        },
+        {
+          "name": "add",
+          "description": "Метод для добавления сайта",
+          "params": [
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "название сайта"
+            },
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "домашняя директория"
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "machine",
+              "type": "string",
+              "desc": "поддомен"
+            },
+            {
+              "name": "enableRedisSession",
+              "type": "boolean",
+              "desc": "включить запись сессий в Redis"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"add\"\n\"params\":{\n\"alias\":\"Мой сайт\"\n\"docRoot\":\"/dir\"\n\"domain\":\"mysite.ru\"\n\"machine\":\"subdomain\"\n\"enableRedisSession\":true\n}\n}"
+        },
+        {
+          "name": "edit",
+          "description": "Редактирование названия сайта и директории для docroot",
+          "params": [
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "текущая директория сайта"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "название сайта"
+            },
+            {
+              "name": "docRootNew",
+              "type": "string",
+              "desc": "новая директория"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"edit\"\n\"params\":{\n\"docRoot\":\"/dir\"\n\"alias\":\"Мой сайт\"\n\"docRootNew\":\"newDir\"\n}\n}"
+        },
+        {
+          "name": "del",
+          "description": "Удаление сайта",
+          "params": [
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "директория сайта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"del\"\n\"params\":{\n\"docRoot\":\"/dir\"\n}\n}"
+        },
+        {
+          "name": "changeDomainSite",
+          "description": "Cмена сайта для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен сайта"
+            },
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "директория сайта"
+            },
+            {
+              "name": "machine",
+              "type": "string",
+              "desc": "поддомен"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeDomainSite\"\n\"params\":{\n\"domain\":\"mysite.ru\"\n\"docRoot\":\"/dir\"\n\"machine\":\"subdomain\"\n}\n}"
+        },
+        {
+          "name": "getBackEndsList",
+          "description": "Получение cписка доступных бэкэндов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getBackEndsList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "changeBackEnd",
+          "description": "Смена типа бэкэнда для сайта",
+          "params": [
+            {
+              "name": "docRoot",
+              "type": "string",
+              "desc": "директория сайта"
+            },
+            {
+              "name": "backEndId",
+              "type": "integer",
+              "desc": "ID Back-End из списка доступных"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeBackEnd\"\n\"params\":{\n\"docRoot\":\"/dir\"\n\"idBackEnd\":1\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/sites"
+      ]
+    },
+    {
+      "section": "vh/hosting",
+      "path": "https://api.sweb.ru/vh/hosting",
+      "auth": true,
+      "titles": [
+        "Базы данных"
+      ],
+      "description": "Управление базами данных хостинга",
+      "methods": [
+        {
+          "name": "databaseGetList",
+          "description": "Получение списка баз данных",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "страница, начиная с 1"
+            },
+            {
+              "name": "sortingType",
+              "type": "string",
+              "desc": "тип сортировки (по какому параметру)"
+            },
+            {
+              "name": "directOrder",
+              "type": "boolean",
+              "desc": "направление сортировки"
+            },
+            {
+              "name": "filter",
+              "type": "string",
+              "desc": "фильтр для списка по доменам"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseGetList\"\n\"params\":{\n\"page\":1\n\"sortingType\":\"default\"\n\"directOrder\":true\n\"filter\":\"inn\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlChangePass",
+          "description": "Изменение пароля к БД mysql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            },
+            {
+              "name": "dbPassword",
+              "type": "string",
+              "desc": "новый пароль для БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlChangePass\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"dbPassword\":\"......\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlCreate",
+          "description": "Создание БД MySQL",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            },
+            {
+              "name": "dbPassword",
+              "type": "string",
+              "desc": "пароль для БД"
+            },
+            {
+              "name": "dbComment",
+              "type": "string",
+              "desc": "комментарий к БД"
+            },
+            {
+              "name": "dbVersion",
+              "type": "string",
+              "desc": "версия БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlCreate\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"dbPassword\":\"......\"\n\"dbComment\":\"тестовая БД\"\n\"dbVersion\":\"8\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlImport",
+          "description": "Импорт базы данных MySql из файла",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название уже имеющейся на акк. БД mysql"
+            },
+            {
+              "name": "filePatch",
+              "type": "string",
+              "desc": "путь к файлу в папке пользователя"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlImport\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"filePatch\":\"/mydb_mysql_2019-09-11_backup.sql.gz\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlMakeCopy",
+          "description": "Создает задание в очереди на создание архива базы данных MySql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "полное название БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlMakeCopy\"\n\"params\":{\n\"dbName\":\"mydb\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlAccessList",
+          "description": "Вывод списка правил удаленного доступа к БД MySql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "полное название БД mysql"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlAccessList\"\n\"params\":{\n\"dbName\":\"mydb\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlAccessCreate",
+          "description": "Добавление нового правила удаленного доступа к БД MySql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "полное название БД"
+            },
+            {
+              "name": "rule",
+              "type": "string",
+              "desc": "правило удаленного доступа к БД MySQL"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlAccessCreate\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"rule\":\"127.0.0.2\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlAccessDelete",
+          "description": "Удаление правила удаленного доступа к БД MySql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "полное название БД"
+            },
+            {
+              "name": "rule",
+              "type": "string",
+              "desc": "правило удаленного доступа к БД MySQL"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlAccessDelete\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"rule\":\"127.0.0.2\"\n}\n}"
+        },
+        {
+          "name": "databaseMysqlDelete",
+          "description": "Удаление БД MySQL",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseMysqlDelete\"\n\"params\":{\n\"dbName\":\"mydb\"\n}\n}"
+        },
+        {
+          "name": "databasePgsqlCreate",
+          "description": "Создание БД PostgreSQL",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            },
+            {
+              "name": "dbPassword",
+              "type": "string",
+              "desc": "пароль для БД"
+            },
+            {
+              "name": "dbCharset",
+              "type": "string",
+              "desc": "вид кодировки"
+            },
+            {
+              "name": "dbComment",
+              "type": "string",
+              "desc": "комментарий к БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databasePgsqlCreate\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"dbPassword\":\"......\"\n\"dbCharset\":\"unicode\"\n\"dbComment\":\"тестовая БД\"\n}\n}"
+        },
+        {
+          "name": "databasePgsqlDelete",
+          "description": "Удаление базы данных Pgsql",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databasePgsqlDelete\"\n\"params\":{\n\"dbName\":\"mydb\"\n}\n}"
+        },
+        {
+          "name": "databasePgsqlChangePass",
+          "description": "Изменение пароля к БД PostgreSQL",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название БД"
+            },
+            {
+              "name": "dbPassword",
+              "type": "string",
+              "desc": "новый пароль для БД"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databasePgsqlChangePass\"\n\"params\":{\n\"dbName\":\"mydb\"\n\"dbPassword\":\"......\"\n}\n}"
+        },
+        {
+          "name": "databaseEditComment",
+          "description": "Добавление/редактирование комментария в БД. Если его не было, то запись создается",
+          "params": [
+            {
+              "name": "dbType",
+              "type": "string",
+              "desc": "тип БД (mysql или pgsql)"
+            },
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "полное название БД"
+            },
+            {
+              "name": "dbComment",
+              "type": "string",
+              "desc": "комментарий, который необходимо сохранить"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"databaseEditComment\"\n\"params\":{\n\"dbType\":\"pgsql\"\n\"dbName\":\"mydb\"\n\"dbComment\":\"тестовая БД\"\n}\n}"
+        },
+        {
+          "name": "getPmaUser",
+          "description": "Создание временного пользователя",
+          "params": [
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "название базы данных"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPmaUser\"\n\"params\":{\n\"dbName\":\"mydb\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/hosting"
+      ]
+    },
+    {
+      "section": "vh/backup",
+      "path": "https://api.sweb.ru/vh/backup",
+      "auth": true,
+      "titles": [
+        "Бэкапы"
+      ],
+      "description": "Бэкапы для виртуального хостинга",
+      "methods": [
+        {
+          "name": "getList",
+          "description": "Получение полного списка бэкапов (файлы и базы с группировкой по дням)",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "makeAccountCopy",
+          "description": "Ставит задание на создание копий всех баз и файлов домашней директории",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"makeAccountCopy\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "restoreFiles",
+          "description": "Одиночные и массовые действия 'Восстановить' над файлами из бэкапа",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "files",
+              "type": "array",
+              "desc": "Массив информации о файлах (в каждом элементе массив с 2мя значениями), которые нужно восстановить. files[][0] - 0 или 1 (0 - файл; 1 - папка). Тип того, что требуется восстановить. files[][1] - конкатенированные 'путь к директорию' и 'имя файла' (например, '/' и '.authfile'. Получится '/.authfile')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"restoreFiles\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"files\":[\n[\n0\n\"/test_mysql57_2023-06-07_16-00.sql.gz\"\n]\n]\n}\n}"
+        },
+        {
+          "name": "downloadFile",
+          "description": "Скачивание одиночного файла из бэкапа",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "files",
+              "type": "array",
+              "desc": "Массив информации о файлах (в каждом элементе массив с 2мя значениями), которые нужно восстановить. files[][0] - 0 или 1 (0 - файл; 1 - папка). Тип того, что требуется восстановить. files[][1] - конкатенированные 'путь к директорию' и 'имя файла' (например, '/' и '.authfile'. Получится '/.authfile')"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"downloadFile\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"files\":[\n[\n0\n\"/test_mysql57_2023-06-07_16-00.sql.gz\"\n]\n]\n}\n}"
+        },
+        {
+          "name": "getListFiles",
+          "description": "Метод для получения содержимого папки внутри бэкапа за конкретную дату",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "desc": "Директория"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getListFiles\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"dir\":\"/\"\n}\n}"
+        },
+        {
+          "name": "getListMysql",
+          "description": "Получение списка содержимого бэкапа баз данных за конкретный день",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "desc": "Директория"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getListMysql\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"dir\":\"/\"\n}\n}"
+        },
+        {
+          "name": "receiveFiles",
+          "description": "Одиночные и массовые действия 'Получить бэкап' над файлами из бэкапа",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "files",
+              "type": "array",
+              "desc": "Массив информации о файлах (в каждом элементе массив с 2мя значениями), которые нужно восстановить. files[][0] - 0 или 1 (0 - файл; 1 - папка). Тип того, что требуется восстановить. files[][1] - конкатенированные 'путь к директорию' и 'имя файла' (например, '/' и '.authfile'. Получится '/.authfile')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"receiveFiles\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"files\":[\n[\n0\n\"/test_mysql57_2023-06-07_16-00.sql.gz\"\n]\n]\n}\n}"
+        },
+        {
+          "name": "receiveMysql",
+          "description": "Одиночные и массовые действия 'Получить бэкап' над одной или несколькими базами данных",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "databases",
+              "type": "array",
+              "desc": "Массив с именами баз данных"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"receiveMysql\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"databases\":[\n\"test123\"\n]\n}\n}"
+        },
+        {
+          "name": "restoreMysql",
+          "description": "Одиночные и массовые действия 'Восстановить' над таблицами и базами данных",
+          "params": [
+            {
+              "name": "date",
+              "type": "string",
+              "desc": "Дата бэкапа (по сути это его папка на сервере, поэтому формат строгий)"
+            },
+            {
+              "name": "databases",
+              "type": "string",
+              "desc": "Имя базы данных"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"restoreMysql\"\n\"params\":{\n\"date\":\"2023-02-27\"\n\"databases\":[\n\"test123\"\n]\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/backup"
+      ]
+    },
+    {
+      "section": "vh/mail",
+      "path": "https://api.sweb.ru/vh/mail",
+      "auth": true,
+      "titles": [
+        "Mail"
+      ],
+      "description": "Объект для работы с почтовыми ящиками",
+      "methods": [
+        {
+          "name": "getDomainsList",
+          "description": "Получение списка доменов клиента с почтовыми ящиками",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "кол-во записей на странице"
+            },
+            {
+              "name": "orderBy",
+              "type": "integer",
+              "desc": "номер поля для сортировки"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "'asc' или 'desc'"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getDomainsList\"\n\"params\":{\n\"page\":1\n\"searchMbox\":20\n\"orderBy\":0\n\"orderDirect\":\"asc\"\n}\n}"
+        },
+        {
+          "name": "getMailboxesList",
+          "description": "Получение списка ящиков для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "кол-во записей на странице"
+            },
+            {
+              "name": "orderBy",
+              "type": "integer",
+              "desc": "номер поля для сортировки"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "'asc' или 'desc'"
+            },
+            {
+              "name": "searchMbox",
+              "type": "string",
+              "desc": "название ящика (для поиска по нему)"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getMailboxesList\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"page\":1\n\"searchMbox\":20\n\"orderBy\":0\n\"orderDirect\":\"asc\"\n}\n}"
+        },
+        {
+          "name": "getMailQuota",
+          "description": "Возвращает общий размер (мб) почтовых ящиков клиента",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getMailQuota\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "createMbox",
+          "description": "Создание почтового ящика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "пароль"
+            },
+            {
+              "name": "comment",
+              "type": "string",
+              "desc": "комментарий"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createMbox\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"password\":\"Тест123!\"\n\"comment\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "sendRequisitesToEmail",
+          "description": "Отправка реквизитов созданного почтового ящика на почту",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email на который отправляются реквизиты"
+            },
+            {
+              "name": "login",
+              "type": "string",
+              "desc": "email реквизиты которого передаются на почту"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "пароль от ящика"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"sendRequisitesToEmail\"\n\"params\":{\n\"email\":\"test@gmail.com\"\n\"login\":\"testmbox@test.ru\"\n\"password\":\"Тест123!\"\n}\n}"
+        },
+        {
+          "name": "dropMbox",
+          "description": "Удаление почтового ящика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"dropMbox\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n}\n}"
+        },
+        {
+          "name": "updateAntispamState",
+          "description": "Изменяет состояние антиспам фильтра",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "value",
+              "type": "integer",
+              "desc": "состояние антиспам-фильтра (5 - жесткий, 8 - средний, 10 - мягкий, 0 - выключен)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"updateAntispamState\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"value\":5\n}\n}"
+        },
+        {
+          "name": "updateComment",
+          "description": "Обновляет комментарий ящика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "comment",
+              "type": "string",
+              "desc": "комментарий"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"updateComment\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"comment\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "getAutoreply",
+          "description": "Возвращает текст автоответчика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAutoreply\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n}\n}"
+        },
+        {
+          "name": "changeAutoreply",
+          "description": "Изменяет текст автоответчика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "desc": "текст автоответчика"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeAutoreply\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"text\":\"текст автоответчика\"\n}\n}"
+        },
+        {
+          "name": "changeMailboxSpf",
+          "description": "Вкл/выкл spf ящика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "режим (true - включен, false - выключен)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeMailboxSpf\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"turnOn\":true\n}\n}"
+        },
+        {
+          "name": "changeDomainSpf",
+          "description": "Вкл/выкл spf для всех почтовых ящиков домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "режим (true - включен, false - выключен)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeDomainSpf\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"turnOn\":true\n}\n}"
+        },
+        {
+          "name": "getForwardingEmailsList",
+          "description": "Возвращает список адресов для пересылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getForwardingEmailsList\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n}\n}"
+        },
+        {
+          "name": "addForwardingEmail",
+          "description": "Добавление адреса для пересылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addForwardingEmail\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "removeForwardingEmail",
+          "description": "Удаление адресов для пересылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeForwardingEmail\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "isEnabledDeletingAfterForwarding",
+          "description": "Проверяет, включено ли удаление писем из исходного ящика после пересылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"isEnabledDeletingAfterForwarding\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n}\n}"
+        },
+        {
+          "name": "changeDeletingAfterForwarding",
+          "description": "Вкл/выкл удаления из исходного ящика после пересылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "режим (true - включен, false - выключен)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeDeletingAfterForwarding\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"turnOn\":true\n}\n}"
+        },
+        {
+          "name": "getDeliveryAddressesList",
+          "description": "Возвращает список адресов рассылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "страница"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "кол-во на странице"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getDeliveryAddressesList\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"page\":1\n\"searchMbox\":20\n}\n}"
+        },
+        {
+          "name": "getDeliveryInfo",
+          "description": "Возвращает информацию о кол-ве списков и адресов рассылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getDeliveryInfo\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n}\n}"
+        },
+        {
+          "name": "addDeliveryAddress",
+          "description": "Добавить адрес рассылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addDeliveryAddress\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "dropDeliveryAddress",
+          "description": "Удалить адрес рассылки",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"dropDeliveryAddress\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "getMailsCollector",
+          "description": "Возвращает адрес сборщика писем, если он добавлен",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getMailsCollector\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        },
+        {
+          "name": "changeMailsCollector",
+          "description": "Изменяет адрес сборщика писем",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес сборщика писем"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeMailsCollector\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "removeMailsCollector",
+          "description": "Удаление адреса сборщика писем у домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeMailsCollector\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        },
+        {
+          "name": "confirmMailsCollectorEmail",
+          "description": "Подтверждает ящик, который не находится на доменах аккаунта клиента",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "desc": "токен"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"confirmMailsCollectorEmail\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"token\":\"dhbvjwse97s8wh\"\n}\n}"
+        },
+        {
+          "name": "changeSenderVerify",
+          "description": "Вкл/выкл SenderVerify (проверку отправителя)",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "вкл/выкл (true - включить, false - выключить)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeSenderVerify\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"turnOn\":true\n}\n}"
+        },
+        {
+          "name": "changeAutoDiscover",
+          "description": "Вкл/выкл автонастройку почтовых программ",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "вкл/выкл (true - включить, false - выключить)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeAutoDiscover\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"turnOn\":true\n}\n}"
+        },
+        {
+          "name": "deleteMails",
+          "description": "Удаляет письма ящика старше $days дней",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "days",
+              "type": "integer",
+              "desc": "кол-во дней"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deleteMails\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"days\":7\n}\n}"
+        },
+        {
+          "name": "changeMailboxPassword",
+          "description": "Изменяет пароль почтового ящика",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "пароль"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeMailboxPassword\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"password\":\"Тест123!\"\n}\n}"
+        },
+        {
+          "name": "getWhitelist",
+          "description": "Возвращает белый список",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "кол-во на странице"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getWhitelist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"page\":1\n\"searchMbox\":20\n}\n}"
+        },
+        {
+          "name": "getBlacklist",
+          "description": "Возвращает черный список",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "кол-во на странице"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getBlacklist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"page\":1\n\"searchMbox\":20\n}\n}"
+        },
+        {
+          "name": "addToWhitelist",
+          "description": "Добавляет исключение в белый список",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "address",
+              "type": "string",
+              "desc": "email адрес"
+            },
+            {
+              "name": "all",
+              "type": "boolean",
+              "desc": "применить ко всем ящикам домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addToWhitelist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"address\":\"test@test.ru\"\n\"all\":false\n}\n}"
+        },
+        {
+          "name": "addToBlacklist",
+          "description": "Добавляет исключение в черный список",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "email адрес"
+            },
+            {
+              "name": "all",
+              "type": "boolean",
+              "desc": "применить ко всем ящикам домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addToBlacklist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n\"all\":false\n}\n}"
+        },
+        {
+          "name": "dropFromWhitelist",
+          "description": "Удаляет исключение из белого списка",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "ящик клиента (часть адреса до @)"
+            },
+            {
+              "name": "address",
+              "type": "string",
+              "desc": "фильтруемый адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"dropFromWhitelist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"address\":\"test@test.ru\"\n}\n}"
+        },
+        {
+          "name": "dropFromBlacklist",
+          "description": "Удаляет исключение из черного списка",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            },
+            {
+              "name": "mbox",
+              "type": "string",
+              "desc": "ящик клиента (часть адреса до @)"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "фильтруемый адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"dropFromBlacklist\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"mbox\":\"testmbox\"\n\"email\":\"test@gmail.com\"\n}\n}"
+        },
+        {
+          "name": "enableDkim",
+          "description": "Включение DKIM",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"enableDkim\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        },
+        {
+          "name": "disableDkim",
+          "description": "Выключение DKIM",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"disableDkim\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/mail"
+      ]
+    },
+    {
+      "section": "vh/ssl",
+      "path": "https://api.sweb.ru/vh/ssl",
+      "auth": true,
+      "titles": [
+        "SSL"
+      ],
+      "description": "SSL для виртуального хостинга",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращает список сертификатов пользователя",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "страница (с 1-й)"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "количество записей на странице"
+            },
+            {
+              "name": "orderField",
+              "type": "string",
+              "desc": "поле для сортировки: 'id', 'valid_to', 'fqdn', 'status', 'ip'"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "направление сортировки: 'asc' или 'desc'"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":20\n\"orderField\":\"id\"\n\"orderDirect\":\"desc\"\n}\n}"
+        },
+        {
+          "name": "getOrderList",
+          "description": "Получение списка сертификатов доступных для заказа",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getOrderList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "download",
+          "description": "Возвращает архив с файлами сертификата",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "идентификатор сертификата"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "пароль от аккаунта"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"download\"\n\"params\":{\n\"id\":466893\n\"password\":\".......\"\n}\n}"
+        },
+        {
+          "name": "editAutoprolong",
+          "description": "Изменение режима автопродления сертификата",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "идентификатор сертификата"
+            },
+            {
+              "name": "autoprolong",
+              "type": "boolean",
+              "desc": "автопроделние"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editAutoprolong\"\n\"params\":{\n\"id\":466893\n\"autoprolong\":true\n}\n}"
+        },
+        {
+          "name": "removeCertificate",
+          "description": "Удаляет сертификат",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "идентификатор сертификата"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeCertificate\"\n\"params\":{\n\"id\":466893\n}\n}"
+        },
+        {
+          "name": "getProlongInfo",
+          "description": "Получение информации о вариантах продления сертификата",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "идентификатор сертификата"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getProlongInfo\"\n\"params\":{\n\"id\":466893\n}\n}"
+        },
+        {
+          "name": "prolongCertificate",
+          "description": "Продлевает сертификат",
+          "params": [
+            {
+              "name": "currentCertificateId",
+              "type": "integer",
+              "desc": "текущий сертификат"
+            },
+            {
+              "name": "certificateProlongId",
+              "type": "integer",
+              "desc": "новый сертификат"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"prolongCertificate\"\n\"params\":{\n\"id\":466893\n\"certificateProlongId\":987234\n}\n}"
+        },
+        {
+          "name": "installLetsEncrypt",
+          "description": "Установка сертификата LetsEncrypt",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "virtdom",
+              "type": "string",
+              "desc": "поддомен"
+            },
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "ip"
+            },
+            {
+              "name": "wildcard",
+              "type": "integer",
+              "desc": "wildcard-сертификат или нет"
+            },
+            {
+              "name": "challenge",
+              "type": "string",
+              "desc": "тип подтверждения ('acme' , 'dns')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"installLetsEncrypt\"\n\"params\":{\n\"domain\":\"mysite.ru\"\n\"virtdom\":\"poddomen.mysite.ru\"\n\"ip\":\"sni\"\n\"wildcard\":0\n\"challenge\":\"dns\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/ssl"
+      ]
+    },
+    {
+      "section": "tariff",
+      "path": "https://api.sweb.ru/tariff",
+      "auth": true,
+      "titles": [
+        "Тариф"
+      ],
+      "description": "Тариф",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Текущая информация о тарифе и реальном использовании ресурсов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "serverInfo",
+          "description": "Информация о сервере, на котором находится аккаунт пользователя",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"serverInfo\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/tariff"
+      ]
+    },
+    {
+      "section": "vh/load",
+      "path": "https://api.sweb.ru/vh/load",
+      "auth": true,
+      "titles": [
+        "Нагрузка"
+      ],
+      "description": "Данные по нагрузке виртуального хостинга",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Список доступных периодов статистики",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getLoadTable",
+          "description": "Получение данных в виде таблицы",
+          "params": [
+            {
+              "name": "year",
+              "type": "integer",
+              "desc": "Год"
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "desc": "Месяц"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "Тип (cpu, mysql)"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getLoadTable\"\n\"params\":{\n\"year\":\"2023\"\n\"month\":\"3\"\n\"type\":\"null\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/load"
+      ]
+    },
+    {
+      "section": "vh/utils",
+      "path": "https://api.sweb.ru/vh/utils",
+      "auth": true,
+      "titles": [
+        "SSH"
+      ],
+      "description": "Инструменты виртуального хостинга",
+      "methods": [
+        {
+          "name": "sshOn",
+          "description": "Включение доступа по SSH",
+          "params": [
+            {
+              "name": "period",
+              "type": "integer",
+              "desc": "3, 8, 24 часа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"sshOn\"\n\"params\":{\n\"period\":\"24\"\n}\n}"
+        },
+        {
+          "name": "sshOff",
+          "description": "Выключение доступа по SSH",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"sshOff\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/utils"
+      ]
+    },
+    {
+      "section": "vh/utils/diskUsage",
+      "path": "https://api.sweb.ru/vh/utils/diskUsage",
+      "auth": true,
+      "titles": [
+        "Квота"
+      ],
+      "description": "Использование дискового пространства",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращаем информацию по используемому месту",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getTasksInfo",
+          "description": "Информация о задачах на подсчет занимаемого места",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getTasksInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "startTask",
+          "description": "Создание задачи на подсчет данных",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"startTask\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getEmail",
+          "description": "Получение емейла для уведомлений о превышении занимаемого места",
+          "params": [],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getEmail\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "changeEmail",
+          "description": "Смена емейла для уведомлений о занимаемом месте",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "новый емейл"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeEmail\"\n\"params\":{\n\"email\":\"newtestemail@gmail.com\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/disk-usage"
+      ]
+    },
+    {
+      "section": "vh/cron",
+      "path": "https://api.sweb.ru/vh/cron",
+      "auth": true,
+      "titles": [
+        "Crontab"
+      ],
+      "description": "Планировщик заданий",
+      "methods": [
+        {
+          "name": "addTask",
+          "description": "Добавляет задание",
+          "params": [
+            {
+              "name": "minute",
+              "type": "integer",
+              "desc": "Минута (диапазон от 0 до 59)"
+            },
+            {
+              "name": "hour",
+              "type": "integer",
+              "desc": "Час (диапазон от 0 до 23)"
+            },
+            {
+              "name": "day",
+              "type": "integer",
+              "desc": "День (диапазон от 1 до 31)"
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "desc": "Месяц (диапазон от 0 до 12)"
+            },
+            {
+              "name": "weekday",
+              "type": "integer",
+              "desc": "День недели (диапазон от 0 до 7, где воскресенье соответствует 0 или 7)"
+            },
+            {
+              "name": "command",
+              "type": "string",
+              "desc": "Команда для запуска"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addTask\"\n\"params\":{\n\"minute\":\"30\"\n\"hour\":\"12\"\n\"day\":\"1\"\n\"month\":\"12\"\n\"weekday\":\"7\"\n\"command\":\"test\"\n}\n}"
+        },
+        {
+          "name": "editTask",
+          "description": "Изменяет задание в кроне",
+          "params": [
+            {
+              "name": "oldTask",
+              "type": "integer",
+              "desc": "ID старого задания"
+            },
+            {
+              "name": "minute",
+              "type": "integer",
+              "desc": "Минута (диапазон от 0 до 59)"
+            },
+            {
+              "name": "hour",
+              "type": "integer",
+              "desc": "Час (диапазон от 0 до 23)"
+            },
+            {
+              "name": "day",
+              "type": "integer",
+              "desc": "День (диапазон от 1 до 31)"
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "desc": "Месяц (диапазон от 0 до 12)"
+            },
+            {
+              "name": "weekday",
+              "type": "integer",
+              "desc": "День недели (диапазон от 0 до 7, где воскресенье соответствует 0 или 7)"
+            },
+            {
+              "name": "command",
+              "type": "string",
+              "desc": "Команда для запуска"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editTask\"\n\"params\":{\n\"oldTask\":\"30 12 1 12 7 test\"\n\"minute\":\"30\"\n\"hour\":\"12\"\n\"day\":\"1\"\n\"month\":\"12\"\n\"weekday\":\"7\"\n\"command\":\"test\"\n}\n}"
+        },
+        {
+          "name": "removeTask",
+          "description": "Удаляет задание из крона",
+          "params": [
+            {
+              "name": "task",
+              "type": "integer",
+              "desc": "ID задания"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeTask\"\n\"params\":{\n\"task\":\"30 0 31 1 1 test\"\n}\n}"
+        },
+        {
+          "name": "getTasks",
+          "description": "Возвращает список заданий в кроне",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getTasks\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/cron"
+      ]
+    },
+    {
+      "section": "vh/ddg",
+      "path": "https://api.sweb.ru/vh/ddg",
+      "auth": true,
+      "titles": [
+        "DDG"
+      ],
+      "description": "Объект услуги 'Защита от DDoS'",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Получение списка доменов с информацией о подключенных услугах",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "текущая страница (начиная с 1)"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "кол-во доменов на странице"
+            },
+            {
+              "name": "orderField",
+              "type": "string",
+              "desc": "поле сортировки: по статусу 'status' (по умолчанию) или по названию домена 'fqdn'"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "'ASC' (по умолчанию) или 'DESC'"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":20\n\"orderField\":\"status\"\n\"orderDirect\":\"ASC\"\n}\n}"
+        },
+        {
+          "name": "countAllDomains",
+          "description": "Возвращает кол-во доменов клиента (за исключением технических). Используется для пагинации на главной",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"countAllDomains\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "enable",
+          "description": "Подключить/разблокировать услугу для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"enable\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        },
+        {
+          "name": "disable",
+          "description": "Отключить/заблокировать услугу для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "название домена"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"disable\"\n\"params\":{\n\"domain\":\"test.ru\"\n}\n}"
+        },
+        {
+          "name": "enableInfo",
+          "description": "Возвращает данные для страницы подключения услуги",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"enableInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "priceWidget",
+          "description": "Цены на услугу для виджета 'Смена тарифа'",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"priceWidget\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getPrice",
+          "description": "Возвращает стоимость услуги для текущего тарифного плана пользователя",
+          "params": [],
+          "response_type": "number",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPrice\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vh/ddg"
+      ]
+    },
+    {
+      "section": "vps",
+      "path": "https://api.sweb.ru/vps",
+      "auth": true,
+      "titles": [
+        "Vps"
+      ],
+      "description": "Объект VPS",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Список VPS",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getFirstOrderInfo",
+          "description": "Получение информации о первом заказе",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getFirstOrderInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "createEnable",
+          "description": "Проверка доступен ли заказ VPS",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createEnable\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getAvailableConfig",
+          "description": "Получение списка доступных дистрибутивов, ISP-лицензий, тарифных планов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAvailableConfig\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "copy",
+          "description": "Клонирование VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            },
+            {
+              "name": "vpsPlanId",
+              "type": "integer",
+              "desc": "новый тарифный план"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"copy\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n\"vpsPlanId\":4\n}\n}"
+        },
+        {
+          "name": "createFirst",
+          "description": "Создание первого заказа с VPS",
+          "params": [
+            {
+              "name": "distributiveId",
+              "type": "integer",
+              "desc": "ID Дистрибутива"
+            },
+            {
+              "name": "vpsPlanId",
+              "type": "integer",
+              "desc": "ID Тарифного плана"
+            },
+            {
+              "name": "datacenter",
+              "type": "integer",
+              "desc": "Датацентр"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "Название VPS"
+            },
+            {
+              "name": "sshKey",
+              "type": "string",
+              "desc": "Публичный SSH-ключ"
+            },
+            {
+              "name": "sshKeyName",
+              "type": "string",
+              "desc": "Имя ключа"
+            },
+            {
+              "name": "privateIp",
+              "type": "boolean",
+              "desc": "Подключить к локальной сети"
+            },
+            {
+              "name": "period",
+              "type": "integer",
+              "desc": "Период оплаты (1 или 12 мес.)"
+            },
+            {
+              "name": "startTestPeriod",
+              "type": "boolean",
+              "desc": "Начать тестовый период"
+            },
+            {
+              "name": "monitoringPlanId",
+              "type": "integer",
+              "desc": "ID плана мониторинга"
+            },
+            {
+              "name": "monitoringContactId",
+              "type": "integer",
+              "desc": "ID контакта мониторинга"
+            },
+            {
+              "name": "ipCount",
+              "type": "integer",
+              "desc": "Кол-во заказанных вместе с VPS IP-адресов (для 1ого заказа: 0 или 1)"
+            },
+            {
+              "name": "protectedIps",
+              "type": "array",
+              "desc": "Массив ID тарифов защищенных IP для заказа (например, [1, 3, 3])"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createFirst\"\n\"params\":{\n\"distributiveId\":32\n\"vpsPlanId\":4\n\"datacenter\":1\n\"period\":1\n\"startTestPeriod\":true\n\"ipCount\":1\n\"protectedIps\":[\n1\n2\n3\n]\n}\n}"
+        },
+        {
+          "name": "create",
+          "description": "Создание VPS",
+          "params": [
+            {
+              "name": "distributiveId",
+              "type": "integer",
+              "desc": "ID Дистрибутива"
+            },
+            {
+              "name": "vpsPlanId",
+              "type": "integer",
+              "desc": "ID Тарифного плана"
+            },
+            {
+              "name": "datacenter",
+              "type": "integer",
+              "desc": "датацентр"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "название VPS"
+            },
+            {
+              "name": "sshKey",
+              "type": "string",
+              "desc": "публичный SSH-ключ"
+            },
+            {
+              "name": "sshKeyName",
+              "type": "string",
+              "desc": "имя ключа"
+            },
+            {
+              "name": "privateIp",
+              "type": "boolean",
+              "desc": "подключить к локальной сети"
+            },
+            {
+              "name": "monitoringPlanId",
+              "type": "integer",
+              "desc": "ID плана мониторинга"
+            },
+            {
+              "name": "monitoringContactId",
+              "type": "integer",
+              "desc": "ID контакта мониторинга"
+            },
+            {
+              "name": "remoteBackupId",
+              "type": "integer",
+              "desc": "ID бэкапа"
+            },
+            {
+              "name": "ipCount",
+              "type": "integer",
+              "desc": "кол-во заказанных вместе с VPS IP-адресов"
+            },
+            {
+              "name": "protectedIps",
+              "type": "integer",
+              "desc": "массив ID тарифов защищенных IP для заказа (например, [1, 3, 3])"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"create\"\n\"params\":{\n\"distributiveId\":32\n\"vpsPlanId\":4\n\"datacenter\":1\n\"alias\":\"hestiaVPS\"\n\"sshKey\":\"ssh-rsa .......\"\n\"monitoringPlanId\":1\n\"monitoringContactId\":2642\n\"ipCount\":2\n\"protectedIps\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "rename",
+          "description": "Переименование VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "название VPS"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"rename\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n\"alias\":\"hestiaVPS\"\n}\n}"
+        },
+        {
+          "name": "isRunning",
+          "description": "Запущена ли VPS в данный момент",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"isRunning\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "removeFirst",
+          "description": "Удаление первого заказа.Доступно, если заказ ещё не был оплачен и услуга не стартовала",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeFirst\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "load",
+          "description": "Загрузка - возвращает картинку в Base64",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "тип нагрузки ('cpu', 'hdd_ops', 'net')"
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "desc": "дата начала"
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "desc": "дата окончания"
+            },
+            {
+              "name": "width",
+              "type": "integer",
+              "desc": "ширина графика"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"load\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n\"type\":\"hdd_ops\"\n\"from\":\"08-03-2023\"\n\"to\":\"15-03-2023\"\n\"width \":640\n}\n}"
+        },
+        {
+          "name": "getConstructorPlanId",
+          "description": "Возвращает id тарифного плана конструктора VPS по значениям кол-ва ядер, ОЗУ, объема диска и категории",
+          "params": [
+            {
+              "name": "cpu_cores",
+              "type": "integer",
+              "desc": "кол-во ядер CPU"
+            },
+            {
+              "name": "ram",
+              "type": "integer",
+              "desc": "ОЗУ в гигабайтах"
+            },
+            {
+              "name": "volume_disk",
+              "type": "integer",
+              "desc": "жесткий диск в гигабайтах"
+            },
+            {
+              "name": "category_id",
+              "type": "integer",
+              "desc": "id категории"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getConstructorPlanId\"\n\"params\":{\n\"cpu_cores\":4\n\"ram\":2\n\"volume_disk\":20\n\"category_id\":1\n}\n}"
+        },
+        {
+          "name": "changePlan",
+          "description": "Изменение тарифного плана",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            },
+            {
+              "name": "planId",
+              "type": "integer",
+              "desc": "ID Тарифного плана"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changePlan\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n\"vpsPlanId\":4\n}\n}"
+        },
+        {
+          "name": "powerOn",
+          "description": "Включение VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"powerOn\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "powerOff",
+          "description": "Выключение VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"powerOff\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "reboot",
+          "description": "Перезагрузка VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"reboot\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "getCurrentAction",
+          "description": "Получение текущей операции по VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getCurrentAction\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "reinstallOs",
+          "description": "Переустановка образа VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            },
+            {
+              "name": "distributiveId",
+              "type": "integer",
+              "desc": "ID Дистрибутива"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"reinstallOs\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n\"distributiveId\":32\n}\n}"
+        },
+        {
+          "name": "logs",
+          "description": "Получение логов операций",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор машины"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"logs\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps"
+      ]
+    },
+    {
+      "section": "vps/backup",
+      "path": "https://api.sweb.ru/vps/backup",
+      "auth": true,
+      "titles": [
+        "Бэкапы"
+      ],
+      "description": "Бэкапы для VPS",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Список бэкапов для VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n}\n}"
+        },
+        {
+          "name": "updateIndex",
+          "description": "Обновление индекса бэкапов",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"updateIndex\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n}\n}"
+        },
+        {
+          "name": "create",
+          "description": "Создание бэкапа VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"create\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n}\n}"
+        },
+        {
+          "name": "restore",
+          "description": "Восстановление из бэкапа",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            },
+            {
+              "name": "backupName",
+              "type": "string",
+              "desc": "Название бэкапа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"restore\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n\"backupName\":\"b67d4085c72cca7fa909e275b3fd6b52-2023-03-13-13-37\"\n}\n}"
+        },
+        {
+          "name": "attach",
+          "description": "Подключение бэкапа как диска к VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            },
+            {
+              "name": "backupName",
+              "type": "string",
+              "desc": "Название бэкапа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"attach\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n\"backupName\":\"b67d4085c72cca7fa909e275b3fd6b52-2023-03-13-13-37\"\n}\n}"
+        },
+        {
+          "name": "detach",
+          "description": "Отключение бэкапа как диска",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            },
+            {
+              "name": "backupName",
+              "type": "string",
+              "desc": "Название бэкапа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"detach\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n\"backupName\":\"b67d4085c72cca7fa909e275b3fd6b52-2023-03-13-13-37\"\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление бэкапа",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            },
+            {
+              "name": "backupName",
+              "type": "string",
+              "desc": "Название бэкапа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n\"backupName\":\"b67d4085c72cca7fa909e275b3fd6b52-2023-03-13-13-37\"\n}\n}"
+        },
+        {
+          "name": "getSettings",
+          "description": "Получение настроек создания бэкапов",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getSettings\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n}\n}"
+        },
+        {
+          "name": "saveSettings",
+          "description": "Сохранение настроек бэкапа",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "desc": "Режим: 'manual' или 'auto'"
+            },
+            {
+              "name": "frequency",
+              "type": "integer",
+              "desc": "Частота создания"
+            },
+            {
+              "name": "time",
+              "type": "integer",
+              "desc": "Время создания"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"saveSettings\"\n\"params\":{\n\"billingId\":\"lnpetrov93_vps_2\"\n\"mode\":\"auto\"\n\"frequency\":3\n\"time\":\"16\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/backup"
+      ]
+    },
+    {
+      "section": "vps/ssl",
+      "path": "https://api.sweb.ru/vps/ssl",
+      "auth": true,
+      "titles": [
+        "SSL"
+      ],
+      "description": "SSL для VPS",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращает список сертификатов пользователя",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "Начиная с 1"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "Кол-во записей на странице"
+            },
+            {
+              "name": "orderField",
+              "type": "string",
+              "desc": "Поле для сортировки: 'id', 'valid_to', 'fqdn', 'status', 'ip'"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "Направление сортировки: 'asc' или 'desc'"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":20\n\"orderField\":\"id\"\n\"orderDirect\":\"desc\"\n}\n}"
+        },
+        {
+          "name": "getOrderList",
+          "description": "Получение списка сертификатов доступных для заказа",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getOrderList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "download",
+          "description": "Возвращает архив с файлами сертификата",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "Идентификатор сертификата"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "Пароль от аккаунта"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"download\"\n\"params\":{\n\"id\":348533\n\"password\":\"........\"\n}\n}"
+        },
+        {
+          "name": "editAutoprolong",
+          "description": "Изменение режима автопродления сертификата",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "Идентификатор сертификата"
+            },
+            {
+              "name": "autoprolong",
+              "type": "integer",
+              "desc": "Автопроделние (0 или 1)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editAutoprolong\"\n\"params\":{\n\"certificateId\":348533\n\"autoprolong\":1\n}\n}"
+        },
+        {
+          "name": "removeCertificate",
+          "description": "Удаляет сертификат",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "Идентификатор сертификата"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeCertificate\"\n\"params\":{\n\"certificateId\":348533\n}\n}"
+        },
+        {
+          "name": "getProlongInfo",
+          "description": "Получение информации о вариантах продления сертификата",
+          "params": [
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "Идентификатор сертификата"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getProlongInfo\"\n\"params\":{\n\"certificateId\":348533\n}\n}"
+        },
+        {
+          "name": "orderSubmit",
+          "description": "Отправка заказа",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Домен"
+            },
+            {
+              "name": "certificateId",
+              "type": "integer",
+              "desc": "Идентификатор сертификата"
+            },
+            {
+              "name": "certificateConfirmMail",
+              "type": "string",
+              "desc": "Email для подтверждения сертификата"
+            },
+            {
+              "name": "personId",
+              "type": "integer",
+              "desc": "ID доменной персоны"
+            },
+            {
+              "name": "companyPageLink",
+              "type": "string",
+              "desc": "Ссылка на страницу о компании"
+            },
+            {
+              "name": "subdomain",
+              "type": "string",
+              "desc": "Поддомен"
+            },
+            {
+              "name": "autoprolong",
+              "type": "integer",
+              "desc": "Автопродление"
+            },
+            {
+              "name": "oldCertificateId",
+              "type": "integer",
+              "desc": "Старый id доменной персоны"
+            },
+            {
+              "name": "fromProlongation",
+              "type": "boolean",
+              "desc": "Отметка, что заказ сделан из конфирмации продления"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"orderSubmit\"\n\"params\":{\n\"domain\":\"test.ru\"\n\"certificateId\":348533\n\"certificateConfirmMail\":\"admin@test.ru\"\n\"personId\":360129\n\"companyPageLink\":NULL\n\"subdomain\":NULL\n\"autoprolong\":1\n\"oldCertificateId\":NULL\n\"fromProlongation\":NULL\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/ssl"
+      ]
+    },
+    {
+      "section": "vps/ip",
+      "path": "https://api.sweb.ru/vps/ip",
+      "auth": true,
+      "titles": [
+        "Локальная сеть",
+        "Ip"
+      ],
+      "description": "IP для VPS",
+      "methods": [
+        {
+          "name": "addLocal",
+          "description": "Подключение VPS к локальной сети",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addLocal\"\n\"params\":{\n\"billingId\":\"test_vps_1\"\n}\n}"
+        },
+        {
+          "name": "removeLocal",
+          "description": "Удаление локального IP",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeLocal\"\n\"params\":{\n\"billingId\":\"test_vps_1\"\n}\n}"
+        },
+        {
+          "name": "index",
+          "description": "Получение информации о IP",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор услуги (в формате login_vps_1)"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"billingId\":\"vhp****_vps_1\"\n}\n}"
+        },
+        {
+          "name": "getAllIpList",
+          "description": "Получение списка всех IP на аккаунте пользователя",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAllIpList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getOrderInfo",
+          "description": "Возвращает информацию по лимитам заказов ip",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getOrderInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "addProtected",
+          "description": "Добавляет защищенный IP на VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги (в формате login_vps_number)"
+            },
+            {
+              "name": "planIds",
+              "type": "array",
+              "desc": "ID тарифов защищенных IP"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addProtected\"\n\"params\":{\n\"billingId\":\"dyasyuc584_vps_1\"\n\"planIds\":[\n2\n3\n]\n}\n}"
+        },
+        {
+          "name": "removeProtected",
+          "description": "Удаляет защищенный IP",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "Защищенный IP адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeProtected\"\n\"params\":{\n\"removeProtected\":\"127.0.105.54\"\n}\n}"
+        },
+        {
+          "name": "updateProtected",
+          "description": "Изменяет тариф защищенного IP",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "Защищенный IP адрес"
+            },
+            {
+              "name": "planId",
+              "type": "integer",
+              "desc": "ID нового тарифа защищенного IP"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"updateProtected\"\n\"params\":{\n\"ip\":\"127.0.105.44\"\n\"planId\":1\n}\n}"
+        },
+        {
+          "name": "moveProtected",
+          "description": "Перемещает между VPS или открепляет/прикрепляет от/к VPS защищенный IP",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "защищенный IP адрес"
+            },
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор услуги, null - открепить услугу"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"moveProtected\"\n\"params\":{\n\"ip\":\"127.0.105.54\"\n\"billingId\":\"dyasyuc584_vps_1\"\n}\n}"
+        },
+        {
+          "name": "add",
+          "description": "Добавить необходимое количество доп. IP на VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор услуги"
+            },
+            {
+              "name": "number",
+              "type": "integer",
+              "desc": "кол-во добавляемых адресов"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"add\"\n\"params\":{\n\"billingId\":\"dyasyuc584_vps_1\"\n\"number\":\"1\"\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление IP. Нельзя удалять связанный IP передавая при этом пустой $billingId.",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор услуги - для удаления несвязанных с услугой IP должна быть передана пустая строка"
+            },
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "ip адрес"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"billingId\":\"dyasyuc584_vps_1\"\n\"ip\":\"127.0.105.54\"\n}\n}"
+        },
+        {
+          "name": "move",
+          "description": "Перемещение IP между услугами VPS и прикрепление/открепление IP от услуги VPS",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "ip адрес"
+            },
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "идентификатор услуги, на которую нужно перенести данный IP. Если null, то IP будет откреплен от услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"move\"\n\"params\":{\n\"ip\":\"127.0.105.54\"\n\"billingId\":\"dyasyuc584_vps_1\"\n}\n}"
+        },
+        {
+          "name": "editPtr",
+          "description": "Редактирование PTR",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "ip адрес"
+            },
+            {
+              "name": "ptr",
+              "type": "string",
+              "desc": "обратная зона"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editPtr\"\n\"params\":{\n\"ip\":\"127.0.105.54\"\n\"ptr\":\"192-168-122-192.vps-ptr.clients.spacewb.ru.\"\n}\n}"
+        },
+        {
+          "name": "getPtr",
+          "description": "Получение обратной зоны для IP-адреса",
+          "params": [
+            {
+              "name": "ip",
+              "type": "string",
+              "desc": "ip адрес"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPtr\"\n\"params\":{\n\"ip\":\"127.0.105.54\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/ip",
+        "vps/protected-ip"
+      ]
+    },
+    {
+      "section": "dbaas",
+      "path": "https://api.sweb.ru/dbaas",
+      "auth": true,
+      "titles": [
+        "DBaaS"
+      ],
+      "description": "Работа с управляемыми базами данных",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращает объект управления DBaaS с элементами",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "setUpgradeAgree",
+          "description": "Сохранение выбора пользователя о переходе на платную версию",
+          "params": [
+            {
+              "name": "upgradeAgree",
+              "type": "boolean",
+              "desc": "выбор пользователя, переходить (true) или не переходить (false) на платную версию"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"setUpgradeAgree\"\n\"params\":{\n\"upgradeAgree\":true\n}\n}"
+        },
+        {
+          "name": "getAvailableConfig",
+          "description": "Возвращает данные для отображения страницы создания кластера: доступные тарифы и версии баз данных",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAvailableConfig\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getConstructorPlanId",
+          "description": "Возвращает id тарифного плана конфигуратора DBaaS по значениям кол-ва ядер, ОЗУ, объема диска и количеству реплик",
+          "params": [
+            {
+              "name": "cpu",
+              "type": "integer",
+              "desc": "количество ядер CPU"
+            },
+            {
+              "name": "memory",
+              "type": "integer",
+              "desc": "ОЗУ в Гб"
+            },
+            {
+              "name": "storage",
+              "type": "integer",
+              "desc": "жесткий диск в Гб"
+            },
+            {
+              "name": "replicas",
+              "type": "integer",
+              "desc": "количество реплик (по умолчанию 0, т.к. только master-экземпляр)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getConstructorPlanId\"\n\"params\":{\n\"cpu\":1\n\"memory\":2\n\"storage\":160\n\"replicas\":1\n}\n}"
+        },
+        {
+          "name": "getFirstOrderInfo",
+          "description": "Получение информации о первом заказе",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getFirstOrderInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "removeFirst",
+          "description": "Удаление первого заказа: доступно, если заказ ещё не был оплачен и услуга не стартовала",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeFirst\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "createInstance",
+          "description": "Создание кластера (инициирует создание кластера)",
+          "params": [
+            {
+              "name": "engineType",
+              "type": "string",
+              "desc": "тип СУБД ('PostgreSQL', 'MySQL')"
+            },
+            {
+              "name": "engineVersion",
+              "type": "string",
+              "desc": "версия СУБД (PostgreSQL: '12', '13', '14', '15', '16'; MySQL: '5.7', '8.0')"
+            },
+            {
+              "name": "users",
+              "type": "array",
+              "desc": "массив пользователей: [['name': 'логин', 'password': 'пароль']]"
+            },
+            {
+              "name": "planId",
+              "type": "integer",
+              "desc": "id тарифа DBaaS"
+            },
+            {
+              "name": "displayName",
+              "type": "string",
+              "desc": "отображаемое имя кластера"
+            },
+            {
+              "name": "instanceOptions",
+              "type": "array",
+              "desc": "массив настроек кластера (по умолчанию пустой массив [], который воспринимается как ['sync_replicas': 0, 'read_replicas': 0, 'is_enabled': true])"
+            },
+            {
+              "name": "dbDisplayName",
+              "type": "string",
+              "desc": "отображаемое имя первой базы данных (по умолчанию пустая строка)"
+            },
+            {
+              "name": "dbOptions",
+              "type": "array",
+              "desc": "массив настроек БД, сейчас можно указать список пользователей (поле 'users') для первой БД (по умолчанию: ['users': []]"
+            },
+            {
+              "name": "databases",
+              "type": "array",
+              "desc": "массив с данными дополнительных БД (по умолчанию пустой массив []), можно указать следующие поля: name - имя БД, display_name - отображаемое имя БД (аналогично параметру $dbDisplayName), users - список пользователей (аналогично параметру $dbOptions 'users')"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createInstance\"\n\"params\":{\n\"engineType\":\"PostgreSQL\"\n\"engineVersion\":\"13\"\n\"users\":[\n{\n\"name\":\"test1\"\n\"password\":\"Pass_ByTest1\"\n}\n]\n\"planId\":3\n\"displayName\":\"Тестовая управляемая база данных\"\n\"instanceOptions\":{\n\"sync_replicas\":1\n\"read_replicas\":0\n}\n\"dbDisplayName\":\"тестовая база данных\"\n\"dbOptions\":{\n\"users\":[\n\"test1\"\n]\n}\n\"databases\":[\n{\n\"name\":\"testDB\"\n\"users\":[\n\"test1\"\n]\n\"display_name\":\"тест\"\n\"recreate\":false\n}\n]\n}\n}"
+        },
+        {
+          "name": "editInstance",
+          "description": "Редактирование кластера",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "строка-идентификатор услуги"
+            },
+            {
+              "name": "users",
+              "type": "array",
+              "desc": "массив пользователей вида [['name': 'username1', 'password': 'password1'],['name': 'username2'],...] — при наличии поля password пользователь будет создан; — при отсутствии поля password существующий пользователь не будет удален; — отсутствующие в массиве пользователи, которые существуют в кластере, будут удалены"
+            },
+            {
+              "name": "planId",
+              "type": "integer",
+              "desc": "ID тарифа DBaaS (по умолчанию null)"
+            },
+            {
+              "name": "displayName",
+              "type": "string",
+              "desc": "отображаемое имя кластера (по умолчанию null)"
+            },
+            {
+              "name": "instanceOptions",
+              "type": "array",
+              "desc": "массив настроек кластера, доступны поля 'sync_replicas' (количество синх. реплик) и 'read_replicas' (количество асинх. реплик)"
+            },
+            {
+              "name": "databases",
+              "type": "array",
+              "desc": "список баз данных (по умолчанию null, базы не редактируются), можно указать следующие поля: name — имя БД, display_name — отображаемое имя БД, users — список пользователей, owner — владелец базы из списка пользователей (только для Postgres), recreate — флаг удалить и создать заново)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editInstance\"\n\"params\":{\n\"billingId\":\"testuser_dbaas_1\"\n\"users\":[\n{\n\"name\":\"test1\"\n\"password\":\"Pass_ByTest1\"\n}\n]\n\"planId\":3\n\"displayName\":\"Тестовая управляемая база данных измененная\"\n\"instanceOptions\":{\n\"sync_replicas\":1\n\"read_replicas\":0\n}\n\"databases\":[\n{\n\"name\":\"testDB\"\n\"users\":[\n\"test1\"\n]\n\"display_name\":\"тест\"\n\"recreate\":false\n}\n]\n}\n}"
+        },
+        {
+          "name": "removeInstance",
+          "description": "Удаление кластера",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "строка-идентификатор услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeInstance\"\n\"params\":{\n\"billingId\":\"testuser_dbaas_1\"\n}\n}"
+        },
+        {
+          "name": "deleteDatabase",
+          "description": "Удаление отдельной базы данных из кластера",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "строка-идентификатор услуги"
+            },
+            {
+              "name": "dbName",
+              "type": "string",
+              "desc": "техническое имя базы данных"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deleteDatabase\"\n\"params\":{\n\"billingId\":\"testuser_dbaas_1\"\n\"dbName\":\"test1\"\n}\n}"
+        },
+        {
+          "name": "validateUsers",
+          "description": "Проверяет список пользователей кластера БД",
+          "params": [
+            {
+              "name": "users",
+              "type": "array",
+              "desc": "массив пользователей: [['name': 'логин', 'password': 'пароль']]"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"validateUsers\"\n\"params\":{\n\"users\":[\n{\n\"name\":\"test1\"\n\"password\":\"Pass_ByTest1\"\n}\n]\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/dbaas"
+      ]
+    },
+    {
+      "section": "balancer",
+      "path": "https://api.sweb.ru/balancer",
+      "auth": true,
+      "titles": [
+        "Balancer"
+      ],
+      "description": "Объект операций с сервисом «Балансировщик нагрузки»",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Получение списка услуг «Балансировщик нагрузки»",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "isCreateEnable",
+          "description": "Проверка доступен ли заказ услуги «Балансировщик нагрузки»",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"isCreateEnable\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getAvailableConfig",
+          "description": "Получение списка услуг «Балансировщик нагрузки»",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAvailableConfig\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "create",
+          "description": "Создание услуги «Балансировщик нагрузки»",
+          "params": [
+            {
+              "name": "datacenter",
+              "type": "integer",
+              "desc": "id дата-центра"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "Тип алгоритма балансировки 'roundrobin' или 'leastconn'"
+            },
+            {
+              "name": "servers",
+              "type": "array",
+              "desc": "Серверы для балансировки"
+            },
+            {
+              "name": "rules",
+              "type": "array",
+              "desc": "Правила переадресации"
+            },
+            {
+              "name": "planId",
+              "type": "integer",
+              "desc": "ID плана"
+            },
+            {
+              "name": "healthCheck",
+              "type": "boolean",
+              "desc": "Проверка доступности серверов"
+            },
+            {
+              "name": "proxyProto",
+              "type": "boolean",
+              "desc": "Перенаправлять или нет данные о подключении (IP-адрес и порт) на конечный сервер"
+            },
+            {
+              "name": "keepalive",
+              "type": "boolean",
+              "desc": "Поддерживать режим постоянного соединения для всех правил с целевым протоколом HTTP или HTTPS"
+            },
+            {
+              "name": "saveSession",
+              "type": "boolean",
+              "desc": "Запоминать сессию или нет"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "Название услуги"
+            },
+            {
+              "name": "isFirstOrder",
+              "type": "boolean",
+              "desc": "Первый заказ"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"create\"\n\"params\":{\n\"datacenter\":\"1\"\n\"type\":\"leastconn\"\n\"servers\":\"ip: 1.1.1.1\"\n\"rules\":\"protocolBalancer\"\n\"planId\":\"4298\"\n\"healthCheck\":\"false\"\n\"proxyProto\":\"false\"\n\"keepalive\":\"false\"\n\"saveSession\":\"false\"\n\"alias\":\"Балансировщик 3\"\n\"isFirstOrder\":\"false\"\n}\n}"
+        },
+        {
+          "name": "edit",
+          "description": "Редактирование услуги «Балансировщик нагрузки»",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор балансировщика"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "Тип алгоритма балансировки 'roundrobin' или 'leastconn'"
+            },
+            {
+              "name": "servers",
+              "type": "array",
+              "desc": "Серверы для балансировки"
+            },
+            {
+              "name": "rules",
+              "type": "array",
+              "desc": "Правила переадресации"
+            },
+            {
+              "name": "healthCheck",
+              "type": "boolean",
+              "desc": "Проверка доступности серверов"
+            },
+            {
+              "name": "proxyProto",
+              "type": "boolean",
+              "desc": "Перенаправлять или нет данные о подключении (IP-адрес и порт) на конечный сервер"
+            },
+            {
+              "name": "keepalive",
+              "type": "boolean",
+              "desc": "Поддерживать режим постоянного соединения для всех правил с целевым протоколом HTTP или HTTPS"
+            },
+            {
+              "name": "saveSession",
+              "type": "boolean",
+              "desc": "Запоминать сессию или нет"
+            },
+            {
+              "name": "alias",
+              "type": "string",
+              "desc": "Название услуги"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"edit\"\n\"params\":{\n\"billingId\":\"dyasyuc578_balancer_1\"\n\"type\":\"leastconn\"\n\"servers\":\"ip: 1.1.1.1\"\n\"rules\":\"protocolBalancer\"\n\"healthCheck\":\"false\"\n\"proxyProto\":\"false\"\n\"keepalive\":\"false\"\n\"saveSession\":\"false\"\n\"alias\":\"Балансировщик 3\"\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление балансировщика",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "Идентификатор балансировщика"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"billingId\":\"dyasyuc578_balancer_1\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/balancer"
+      ]
+    },
+    {
+      "section": "vps/remoteBackup",
+      "path": "https://api.sweb.ru/vps/remoteBackup",
+      "auth": true,
+      "titles": [
+        "RemoteBackup"
+      ],
+      "description": "Работа с облачными бэкапами VPS",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Получение данных по бэкапам",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "create",
+          "description": "Создание бэкапа VPS",
+          "params": [
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "ID VPS"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "название"
+            },
+            {
+              "name": "comment",
+              "type": "string",
+              "desc": "комментарий"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"create\"\n\"params\":{\n\"billingId\":\"test_vps_1\"\n\"name\":\"backup_test_vps_1\"\n\"comment\":\"тестовый бэкап vps\"\n}\n}"
+        },
+        {
+          "name": "editComment",
+          "description": "Редактирование комментария к бэкапу",
+          "params": [
+            {
+              "name": "remoteBackupId",
+              "type": "integer",
+              "desc": "ID бэкапа"
+            },
+            {
+              "name": "comment",
+              "type": "string",
+              "desc": "комментарий"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editComment\"\n\"params\":{\n\"remoteBackupId\":1\n\"comment\":\"тестовый бэкап vps\"\n}\n}"
+        },
+        {
+          "name": "restore",
+          "description": "Восстановление из бэкапа в ту VPS, из которой бэкап создан",
+          "params": [
+            {
+              "name": "remoteBackupId",
+              "type": "integer",
+              "desc": "ID бэкапа"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"restore\"\n\"params\":{\n\"remoteBackupId\":1\n}\n}"
+        },
+        {
+          "name": "restoreInto",
+          "description": "Восстановление из бэкапа в существующую VPS",
+          "params": [
+            {
+              "name": "remoteBackupId",
+              "type": "integer",
+              "desc": "ID бэкапа"
+            },
+            {
+              "name": "billingId",
+              "type": "string",
+              "desc": "ID VPS, в которую будет восстановление"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"restoreInto\"\n\"params\":{\n\"remoteBackupId\":1\n\"billingId\":\"test_vps_2\"\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление бэкапа",
+          "params": [
+            {
+              "name": "remoteBackupId",
+              "type": "integer",
+              "desc": "ID бэкапа"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"remoteBackupId\":1\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/remote-backup"
+      ]
+    },
+    {
+      "section": "monitoring",
+      "path": "https://api.sweb.ru/monitoring",
+      "auth": true,
+      "titles": [
+        "Monitoring"
+      ],
+      "description": "Объект сервиса Мониторинг",
+      "methods": [
+        {
+          "name": "enable",
+          "description": "Подключение тарифа",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "ID тарифа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"enable\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "disable",
+          "description": "Отключение тарифа",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "ID тарифа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"disable\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "change",
+          "description": "Смена тарифа мониторинг",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "ID тарифа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"change\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "plans",
+          "description": "Список доступных тарифных планов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"plans\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/monitoring"
+      ]
+    },
+    {
+      "section": "monitoring/checks",
+      "path": "https://api.sweb.ru/monitoring/checks",
+      "auth": true,
+      "titles": [
+        "Monitoring"
+      ],
+      "description": "Объект управления проверками сервиса Мониторинг",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Получение списка проверок",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы. если задан, то используется пагинация"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "кол-во единиц на странице, не больше 20"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":2\n}\n}"
+        },
+        {
+          "name": "getTypes",
+          "description": "Получение всех доступных типов проверок",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getTypes\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getIntervals",
+          "description": "Получение всех доступных интервалов проверок",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getIntervals\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getPorts",
+          "description": "Получение рекомендуемых портов для проверки",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPorts\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getKeywordModes",
+          "description": "Получение всех доступных режимов проверки ключевых слов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getKeywordModes\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getInfo",
+          "description": "Общая информация для отображения настроек проверками",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getInfo\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getFullCheckInfo",
+          "description": "Получение подробной информации о проверке",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id проверки"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getFullCheckInfo\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "create",
+          "description": "Создание проверки",
+          "params": [
+            {
+              "name": "type",
+              "type": "integer",
+              "desc": "id типа проверки (одно из возвращаемых методом getTypes)"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "desc": "значение цели проверки (URL или IP)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "название проверки, не должно совпадать с другими"
+            },
+            {
+              "name": "interval",
+              "type": "integer",
+              "desc": "id интервала проверки (одно из возвращаемых методом getIntervals)"
+            },
+            {
+              "name": "contactIds",
+              "type": "array",
+              "desc": "массив id подтвержденных контактов для уведомлений"
+            },
+            {
+              "name": "port",
+              "type": "integer",
+              "desc": "порт (только для типа проверки id=3 'Порт')"
+            },
+            {
+              "name": "ssl",
+              "type": "boolean",
+              "desc": "использовать ssl (только для типа проверки id=3 'Порт')"
+            },
+            {
+              "name": "keywords",
+              "type": "array",
+              "desc": "массив ключевых слов (только для типа проверки id=2 'Http')"
+            },
+            {
+              "name": "keywordMode",
+              "type": "integer",
+              "desc": "режим проверки ключевых слов (только для типа проверки id=2 'Http')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"create\"\n\"params\":{\n\"type\":1\n\"target\":\"ip\"\n\"name\":\"тест\"\n\"interval\":1\n\"contactIds\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "edit",
+          "description": "Редактирование проверки",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id редактируемой проверки"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "desc": "значение цели проверки (URL или IP)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "название проверки, не должно совпадать с другими"
+            },
+            {
+              "name": "interval",
+              "type": "integer",
+              "desc": "id интервала проверки (одно из возвращаемых методом getIntervals)"
+            },
+            {
+              "name": "contactIds",
+              "type": "array",
+              "desc": "массив id подтвержденных контактов для уведомлений"
+            },
+            {
+              "name": "port",
+              "type": "integer",
+              "desc": "порт (только для типа проверки id=3 'Порт')"
+            },
+            {
+              "name": "ssl",
+              "type": "boolean",
+              "desc": "использовать ssl (только для типа проверки id=3 'Порт')"
+            },
+            {
+              "name": "keywords",
+              "type": "array",
+              "desc": "массив ключевых слов (только для типа проверки id=2 'Http')"
+            },
+            {
+              "name": "keywordMode",
+              "type": "integer",
+              "desc": "режим проверки ключевых слов (только для типа проверки id=2 'Http')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"edit\"\n\"params\":{\n\"id\":1\n\"target\":\"ip\"\n\"name\":\"тест\"\n\"interval\":1\n\"contactIds\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "activate",
+          "description": "Включение одной проверки",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id проверки"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"activate\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "activateList",
+          "description": "Включение списка проверок",
+          "params": [
+            {
+              "name": "ids",
+              "type": "array",
+              "desc": "id проверок"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"activateList\"\n\"params\":{\n\"ids\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "deactivate",
+          "description": "Отключение одной проверки",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id проверки"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deactivate\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "deactivateList",
+          "description": "Отключение списка проверок",
+          "params": [
+            {
+              "name": "ids",
+              "type": "array",
+              "desc": "id проверок"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deactivateList\"\n\"params\":{\n\"ids\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление проверки",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id проверки"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"id\":1\n}\n}"
+        },
+        {
+          "name": "removeList",
+          "description": "Удаление списка проверок",
+          "params": [
+            {
+              "name": "ids",
+              "type": "array",
+              "desc": "id проверок"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeList\"\n\"params\":{\n\"ids\":[\n1\n2\n]\n}\n}"
+        },
+        {
+          "name": "history",
+          "description": "История проверок",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id проверки"
+            },
+            {
+              "name": "startDate",
+              "type": "string",
+              "desc": "история с даты"
+            },
+            {
+              "name": "finishDate",
+              "type": "string",
+              "desc": "история по дату"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы. если задан, то используется пагинация"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "кол-во единиц на странице, не больше 20"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"history\"\n\"params\":{\n\"id\":1\n\"startDate\":\"29-08-2025\"\n\"finishDate\":\"29-09-2025\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/monitoring/checks"
+      ]
+    },
+    {
+      "section": "monitoring/contacts",
+      "path": "https://api.sweb.ru/monitoring/contacts",
+      "auth": true,
+      "titles": [
+        "Monitoring"
+      ],
+      "description": "Объект управления контактами сервиса Мониторинг",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращает список контактов мониторинга для текущего пользователя для отображения в ПУ. Не отображаются удаленные и неподтвержденные контакты.",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "текущий номер страницы (начиная с 1)"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "текущее выбранное кол.-во записей на одну страницу"
+            },
+            {
+              "name": "orderField",
+              "type": "string",
+              "desc": "поле сортировки, по умолчанию id"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "тип сортировки, по умолчанию asc"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"perPage\":2\n\"orderField\":\"type\"\n\"orderDirect\":\"desc\"\n}\n}"
+        },
+        {
+          "name": "getAllContacts",
+          "description": "Возвращает список всех контактов мониторинга для текущего пользователя",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAllContacts\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "addContact",
+          "description": "Добавление контакта",
+          "params": [
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "тип контакта: 1 - электронная почта, 2 - телефон, 3 - ID телеграм-аккаунта"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "значение контакта: электронная почта, телефон или ID телеграм-аккаунта"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addContact\"\n\"params\":{\n\"type\":\"phone\"\n\"value\":\"+7 921 5556699\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "editContact",
+          "description": "Редактирование контакта",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "значение контакта: электронная почта, телефон или ID телеграм-аккаунта"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editContact\"\n\"params\":{\n\"contactId\":\"1\"\n\"value\":\"+7 921 5556699\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "addEmail",
+          "description": "Добавление контакта - адреса электронной почты",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "адрес электронной почты"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addEmail\"\n\"params\":{\n\"email\":\"test@gmail.ru\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "editEmail",
+          "description": "Редактирование контакта - адреса электронной почты",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "адрес электронной почты"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editEmail\"\n\"params\":{\n\"contactId\":\"1\"\n\"email\":\"test@gmail.ru\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "addPhone",
+          "description": "Добавление контакта - телефона",
+          "params": [
+            {
+              "name": "phone",
+              "type": "string",
+              "desc": "номер телефона"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addPhone\"\n\"params\":{\n\"phone\":\"+7 921 5556699\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "editPhone",
+          "description": "Редактирование контакта - телефона",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            },
+            {
+              "name": "phone",
+              "type": "string",
+              "desc": "новый телефон"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "новое имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editPhone\"\n\"params\":{\n\"contactId\":\"1\"\n\"phone\":\"+7 921 5556699\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "deleteContact",
+          "description": "Удаление контакта",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deleteContact\"\n\"params\":{\n\"contactId\":\"1\"\n}\n}"
+        },
+        {
+          "name": "deleteContacts",
+          "description": "Удаление нескольких контактов",
+          "params": [
+            {
+              "name": "contactIds",
+              "type": "array",
+              "desc": "список id контактов"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"deleteContacts\"\n\"params\":{\n\"contactIds\":[\n\"1\"\n\"2\"\n]\n}\n}"
+        },
+        {
+          "name": "addTelegram",
+          "description": "Добавление контакта - телеграма",
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addTelegram\"\n\"params\":{\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "requestTelegramVerifyCode",
+          "description": "Получить верификационный код для контакта Телеграм",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"requestTelegramVerifyCode\"\n\"params\":{\n\"contactId\":\"1\"\n}\n}"
+        },
+        {
+          "name": "isVerified",
+          "description": "Получить признак, подтвержден ли контакт",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"isVerified\"\n\"params\":{\n\"contactId\":\"1\"\n}\n}"
+        },
+        {
+          "name": "editTelegram",
+          "description": "Редактирование контакта - телеграма",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "новое имя контакта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editTelegram\"\n\"params\":{\n\"contactId\":\"1\"\n\"name\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "verifyContact",
+          "description": "Подтверждение контакта",
+          "params": [
+            {
+              "name": "contactId",
+              "type": "string",
+              "desc": "id контакта"
+            },
+            {
+              "name": "code",
+              "type": "string",
+              "desc": "код подтверждения"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"verifyContact\"\n\"params\":{\n\"contactId\":\"1\"\n\"code\":\"611021\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "vps/monitoring/contacts"
+      ]
+    },
+    {
+      "section": "domains",
+      "path": "https://api.sweb.ru/domains",
+      "auth": true,
+      "titles": [
+        "Domains"
+      ],
+      "description": "Операции с доменами и поддоменами",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Информация о доменах пользователя",
+          "params": [
+            {
+              "name": "orderField",
+              "type": "string",
+              "desc": "тип сортировки"
+            },
+            {
+              "name": "orderDirect",
+              "type": "string",
+              "desc": "направление сортировки"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "тип доменов ('all' - все домены; 'sweb' - только sweb; 'free' - свободные; 'other' - все остальные)"
+            },
+            {
+              "name": "filter",
+              "type": "string",
+              "desc": "фильтр по названию домена"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "страница"
+            },
+            {
+              "name": "perPage",
+              "type": "integer",
+              "desc": "количество на странице"
+            },
+            {
+              "name": "showPackages",
+              "type": "boolean",
+              "desc": "выводить или нет пакеты доменов на аккаунте"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"orderField\":\"fqdn_readable\"\n\"orderDirect\":\"ASC\"\n\"type\":\"all\"\n\"filter\":\"test\"\n\"page\":1\n\"perPage\":20\n\"showPackages\":false\n}\n}"
+        },
+        {
+          "name": "getSubdomains",
+          "description": "Список поддоменов домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getSubdomains\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        },
+        {
+          "name": "getDomainInfo",
+          "description": "Полная информация о домене",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getDomainInfo\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        },
+        {
+          "name": "regAvailable",
+          "description": "Предварительная проверка на возможность регистрации домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "payType",
+              "type": "string",
+              "desc": "тип оплаты"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"regAvailable\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"payType\":\"balance\"\n}\n}"
+        },
+        {
+          "name": "getAvailablePackages",
+          "description": "Проверяет возможность регистрации пакета для доменов, если пакет доступен, то добавляет его на аккаунт и возвращает объект с order_package_id - ID по которому его можно зарегистрировать",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "домены"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAvailablePackages\"\n\"params\":{\n\"domains\":\"testswebinnna.ru, testswebinnna.shop\"\n}\n}"
+        },
+        {
+          "name": "regList",
+          "description": "Зарегистрировать список доменов",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "домены"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"regList\"\n\"params\":{\n\"domains\":\"testswebinnna.ru, testswebinnna.shop\"\n}\n}"
+        },
+        {
+          "name": "reg",
+          "description": "Регистрация домена на аккаунте",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "payType",
+              "type": "string",
+              "desc": "тип как будет оплачен домен ('balance' - деньги, 'bonus' - бонусы)"
+            },
+            {
+              "name": "domPerson",
+              "type": "integer",
+              "desc": "ID доменной персоны"
+            },
+            {
+              "name": "prolongType",
+              "type": "string",
+              "desc": "тип продления ('none', 'bonus_money', 'manual')"
+            },
+            {
+              "name": "autoReg",
+              "type": "integer",
+              "desc": "авторегистрация"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "desc": "относительная директория сайта"
+            },
+            {
+              "name": "idShield",
+              "type": "boolean",
+              "desc": "сокрытие Whois"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"reg\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"payType\":\"balance\"\n\"domPerson\":359687\n\"prolongType\":\"bonus_money\"\n\"autoReg\":0\n\"dir\":\"/тест\"\n\"idShield\":false\n}\n}"
+        },
+        {
+          "name": "move",
+          "description": "Добавление домена на аккаунт",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "prolongType",
+              "type": "string",
+              "desc": "тип продления ('no', 'bonus_money', 'manual')"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "desc": "домашняя директория (не обязательное поле)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"move\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"prolongType\":\"bonus_money\"\n\"dir\":\"/тест\"\n}\n}"
+        },
+        {
+          "name": "moveList",
+          "description": "Добавление существующих доменов на аккаунт",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "массив доменов: [['fqdn' : 'имя домена', 'prolongType' : 'тип продления ('no', 'manual', 'bonus_money')', 'dir' : 'домашняя директория (не обязательное поле)']]"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"moveList\"\n\"params\":{\n\"domains\":[\n{\n\"fqdn\":\"example.com\"\n\"prolongType\":\"manual\"\n\"dir\":\"/home/example\"\n}\n{\n\"fqdn\":\"test.com\"\n\"prolongType\":\"bonus_money\"\n\"dir\":\"/home/test\"\n}\n]\n}\n}"
+        },
+        {
+          "name": "changeProlong",
+          "description": "Изменение настроек автопродления",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "prolongType",
+              "type": "string",
+              "desc": "тип продления ('none', 'bonus_money', 'manual')"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeProlong\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"prolongType\":\"bonus_money\"\n}\n}"
+        },
+        {
+          "name": "changeProlongList",
+          "description": "Массовая смена типа автопродления",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "массив массивов: [['domain' : 'имя домена', 'prolongType' : 'тип продления ('no' - не продлевать, 'manual' - вручную клиентом, 'bonus_money' - продлевать за ДБ)']]"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeProlongList\"\n\"params\":{\n\"domains\":[\n{\n\"domain\":\"example.com\"\n\"prolongType\":\"bonus_money\"\n}\n{\n\"domain\":\"test.com\"\n\"prolongType\":\"bonus_money\"\n}\n]\n}\n}"
+        },
+        {
+          "name": "remove",
+          "description": "Удаление домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"remove\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        },
+        {
+          "name": "removeList",
+          "description": "Массовое удаление доменов",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "домены"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeList\"\n\"params\":{\n\"domains\":\"testswebinnna.ru, testswebinnna.shop\"\n}\n}"
+        },
+        {
+          "name": "prolong",
+          "description": "Продление домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "payType",
+              "type": "string",
+              "desc": "тип оплаты"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"prolong\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"payType\":\"balance\"\n}\n}"
+        },
+        {
+          "name": "prolongList",
+          "description": "Массовое продление доменов",
+          "params": [
+            {
+              "name": "domains",
+              "type": "array",
+              "desc": "домены"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"prolongList\"\n\"params\":{\n\"domains\":\"testswebinnna.ru, testswebinnna.shop\"\n}\n}"
+        },
+        {
+          "name": "priceForTrasfer",
+          "description": "Можно ли сделать трансфер домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"priceForTrasfer\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        },
+        {
+          "name": "priceForRegistration",
+          "description": "Стоимость регистрации домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"priceForRegistration\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        },
+        {
+          "name": "removeSubdomain",
+          "description": "Удаление поддомена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "machine",
+              "type": "string",
+              "desc": "поддомен"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeSubdomain\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"machine\":\"test1\"\n}\n}"
+        },
+        {
+          "name": "createSubdomain",
+          "description": "Добавление поддомена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "machine",
+              "type": "string",
+              "desc": "поддомен"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "desc": "директория сайта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createSubdomain\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"machine\":\"test1\"\n\"dir\":\"/тест\"\n}\n}"
+        },
+        {
+          "name": "setRedirectVh",
+          "description": "Установка переадресации для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            },
+            {
+              "name": "redirect",
+              "type": "string",
+              "desc": "URL редиректа"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"setRedirectVh\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n\"setRedirectVh\":\"https://testredirect.ru\"\n}\n}"
+        },
+        {
+          "name": "getRedirectVh",
+          "description": "Возвращает переадресацию для домена",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен"
+            }
+          ],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getRedirectVh\"\n\"params\":{\n\"domain\":\"test549849.ru\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "domains"
+      ]
+    },
+    {
+      "section": "domains/bonus",
+      "path": "https://api.sweb.ru/domains/bonus",
+      "auth": true,
+      "titles": [
+        "Доменные бонусы"
+      ],
+      "description": "Операции с доменными бонусами",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Получение информации о доменных бонусах",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "Страница"
+            },
+            {
+              "name": "orderBy",
+              "type": "string",
+              "desc": "Cортировка null, valid_till, date_used"
+            },
+            {
+              "name": "orderType",
+              "type": "string",
+              "desc": "Направление сортировки ASC, DESC"
+            },
+            {
+              "name": "used",
+              "type": "boolean",
+              "desc": "Фильтр по использованным null, true, false"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":\"0\"\n\"orderBy\":\"valid_till\"\n\"orderType\":\"DESC\"\n\"used\":\"false\"\n}\n}"
+        },
+        {
+          "name": "getList",
+          "description": "Получение доступных к покупке пакетов бонусов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getList\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "buy",
+          "description": "Покупка бонусов",
+          "params": [
+            {
+              "name": "bonusId",
+              "type": "integer",
+              "desc": "ID пакета бонусов"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"buy\"\n\"params\":{\n\"bonusId\":30\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "domains/bonus"
+      ]
+    },
+    {
+      "section": "domains/persons",
+      "path": "https://api.sweb.ru/domains/persons",
+      "auth": true,
+      "titles": [
+        "Доменные персоны"
+      ],
+      "description": "Операции с доменными персонами",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Cписок доменных персон у пользователя",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getinfo",
+          "description": "Подробная информация по ID персоны",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "ID персоны"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getinfo\"\n\"params\":{\n\"id\":367684\n}\n}"
+        },
+        {
+          "name": "createFizIp",
+          "description": "Создание доменной персоны физ. лица и ИП",
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "Наименование организации (ФИО)"
+            },
+            {
+              "name": "resident",
+              "type": "boolean",
+              "desc": "Резидент РФ"
+            },
+            {
+              "name": "phones",
+              "type": "string",
+              "desc": "Телефон"
+            },
+            {
+              "name": "emails",
+              "type": "string",
+              "desc": "E-mail представителя"
+            },
+            {
+              "name": "postIndex",
+              "type": "string",
+              "desc": "Индекс"
+            },
+            {
+              "name": "postCity",
+              "type": "string",
+              "desc": "Город"
+            },
+            {
+              "name": "postAddress",
+              "type": "string",
+              "desc": "Адрес"
+            },
+            {
+              "name": "birthdate",
+              "type": "string",
+              "desc": "Дата рождения"
+            },
+            {
+              "name": "passSeries",
+              "type": "string",
+              "desc": "Серия паспорта"
+            },
+            {
+              "name": "passNum",
+              "type": "string",
+              "desc": "Номер паспорта"
+            },
+            {
+              "name": "passDate",
+              "type": "string",
+              "desc": "Дата выдачи"
+            },
+            {
+              "name": "passOrg",
+              "type": "string",
+              "desc": "Кем выдан"
+            },
+            {
+              "name": "inn",
+              "type": "string",
+              "desc": "ИНН"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "desc": "ID персоны (передается в случае редактирования)"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createFizIp\"\n\"params\":{\n\"name\":\"ИП Иванов Иван Иванович\"\n\"resident\":true\n\"phones\":\"+7 999 9999999\"\n\"emails\":\"test@sweb.ru\"\n\"postIndex\":\"197376\"\n\"postCity\":\"Санкт-Петербург\"\n\"postAddress\":\"наб. р. Карповки, д. 5, корп. 3\"\n\"birthdate\":\"1990-01-01\"\n\"passSeries\":\"4502\"\n\"passNum\":\"987432\"\n\"passDate\":\"2010-01-01\"\n\"passOrg\":\"ОВД района Южное Бутово города Москвы\"\n\"inn\":\"123456789123\"\n\"id\":NULL\n}\n}"
+        },
+        {
+          "name": "createJur",
+          "description": "Создание доменной персоны юр. лица",
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "Наименование организации"
+            },
+            {
+              "name": "nameTrans",
+              "type": "string",
+              "desc": "Наименование организации на латинице"
+            },
+            {
+              "name": "resident",
+              "type": "boolean",
+              "desc": "Резидент РФ"
+            },
+            {
+              "name": "phones1",
+              "type": "string",
+              "desc": "Телефон для уведомлений"
+            },
+            {
+              "name": "phones2",
+              "type": "string",
+              "desc": "Телефон"
+            },
+            {
+              "name": "faxes",
+              "type": "string",
+              "desc": "Факс"
+            },
+            {
+              "name": "emails",
+              "type": "string",
+              "desc": "E-mail представителя"
+            },
+            {
+              "name": "postIndex",
+              "type": "string",
+              "desc": "Индекс (почтовый адрес)"
+            },
+            {
+              "name": "postCity",
+              "type": "string",
+              "desc": "Город (почтовый адрес)"
+            },
+            {
+              "name": "postAddress",
+              "type": "string",
+              "desc": "Адрес (почтовый адрес)"
+            },
+            {
+              "name": "jurIndex",
+              "type": "string",
+              "desc": "Индекс (юридический адрес)"
+            },
+            {
+              "name": "jurCity",
+              "type": "string",
+              "desc": "Город (юридический адрес)"
+            },
+            {
+              "name": "jurAddress",
+              "type": "string",
+              "desc": "Адрес (юридический адрес)"
+            },
+            {
+              "name": "inn",
+              "type": "string",
+              "desc": "ИНН"
+            },
+            {
+              "name": "kpp",
+              "type": "string",
+              "desc": "КПП"
+            },
+            {
+              "name": "persName",
+              "type": "string",
+              "desc": "ФИО контактного представителя"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createJur\"\n\"params\":{\n\"name\":\"ООО Ромашка\"\n\"nameTrans\":\"ООО Romashka\"\n\"resident\":true\n\"phones1\":\"+7 930 7654323\"\n\"phones2\":\"+7 930 7654323\"\n\"faxes\":\"+7 930 7654323\"\n\"emails\":\"test@sweb.ru\"\n\"postIndex\":\"197376\"\n\"postCity\":\"Санкт-Петербург\"\n\"postAddress\":\"наб. р. Карповки, д. 5, корп. 3\"\n\"jurIndex\":\"197376\"\n\"jurCity\":\"Санкт-Петербург\"\n\"jurAddress\":\"наб. р. Карповки, д.5, корп.3\"\n\"inn\":\"3664069397\"\n\"kpp\":\"3664069397\"\n\"persName\":\"Иванов Иван Иванович\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "domains/persons"
+      ]
+    },
+    {
+      "section": "domains/dns",
+      "path": "https://api.sweb.ru/domains/dns",
+      "auth": true,
+      "titles": [
+        "Dns"
+      ],
+      "description": "Объект управления DNS записями",
+      "methods": [
+        {
+          "name": "info",
+          "description": "Получение текущих записей зоны DNS",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"info\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n}\n}"
+        },
+        {
+          "name": "editMx",
+          "description": "Редактирование МХ записи",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "desc": "Тип операции с записью"
+            },
+            {
+              "name": "index",
+              "type": "integer",
+              "desc": "Идентификатор записи для редактирования/удаления"
+            },
+            {
+              "name": "priority",
+              "type": "integer",
+              "desc": "Приоритет записи"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "Сервер обработки почты"
+            },
+            {
+              "name": "subDomain",
+              "type": "string",
+              "desc": "Поддомен, если запись не для основного домена"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editMx\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n\"action\":\"edit\"\n\"index\":0\n\"priority\":11\n\"value\":\"mx1.speweb.ru.\"\n\"subDomain\":\"teess11.ru.retesttt.ru\"\n}\n}"
+        },
+        {
+          "name": "editSrv",
+          "description": "Редактирование SRV записи",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "desc": "Тип операции с записью"
+            },
+            {
+              "name": "index",
+              "type": "integer",
+              "desc": "Идентификатор записи для редактирования/удаления"
+            },
+            {
+              "name": "priority",
+              "type": "integer",
+              "desc": "Приоритет записи"
+            },
+            {
+              "name": "ttl",
+              "type": "integer",
+              "desc": "Время жизни записи"
+            },
+            {
+              "name": "weight",
+              "type": "integer",
+              "desc": "Вес записи"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "desc": "Целевой хост или IP-адрес, на который указывает запись"
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "desc": "Идентификатор сервиса для записей"
+            },
+            {
+              "name": "protocol",
+              "type": "string",
+              "desc": "Протокол для записей"
+            },
+            {
+              "name": "port",
+              "type": "integer",
+              "desc": "Номер порта TCP/UDP для записей"
+            },
+            {
+              "name": "subDomain",
+              "type": "string",
+              "desc": "Поддомен, если запись не для основного домена"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editSrv\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n\"action\":\"edit\"\n\"index\":0\n\"priority\":11\n\"ttl\":\"86400\"\n\"weight\":\"0\"\n\"target\":\"autodiscover.spaceweb.ru.\"\n\"service\":\"autodiscove\"\n\"protocol\":\"tcp\"\n\"port\":\"443\"\n\"subDomain\":\"teess11.ru.retesttt.ru\"\n}\n}"
+        },
+        {
+          "name": "editNS",
+          "description": "Редактирование NS записи",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "desc": "Тип операции с аписью"
+            },
+            {
+              "name": "index",
+              "type": "integer",
+              "desc": "Идентификатор записи для редактирования/удаления"
+            },
+            {
+              "name": "subDomain",
+              "type": "string",
+              "desc": "Поддомен"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "Значение параметра"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editNS\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n\"action\":\"edit\"\n\"index\":0\n\"subDomain\":\"teess11.ru.retesttt.ru\"\n\"value\":\"111\"\n}\n}"
+        },
+        {
+          "name": "editTxt",
+          "description": "Редактирование Txt записи",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "desc": "Тип операции с записью"
+            },
+            {
+              "name": "index",
+              "type": "integer",
+              "desc": "Идентификатор записи для редактирования/удаления"
+            },
+            {
+              "name": "subDomain",
+              "type": "string",
+              "desc": "Поддомен"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "Значение параметра"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editTxt\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n\"action\":\"edit\"\n\"index\":0\n\"subDomain\":\"teess11.ru.retesttt.ru\"\n\"value\":\"111\"\n}\n}"
+        },
+        {
+          "name": "getFile",
+          "description": "Получение содержимого файла зоны",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getFile\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n}\n}"
+        },
+        {
+          "name": "editMain",
+          "description": "Редактирование других записей DNS зоны",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "Основное доменное имя"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "desc": "Тип операции с записью"
+            },
+            {
+              "name": "index",
+              "type": "integer",
+              "desc": "Идентификатор записи для редактирования/удаления"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "desc": "Имя поддомена или для основного"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "Тип DNS записи (A, AAAA, CNAME, MX, TXT и т.д.)"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "desc": "Сервер обработки почты"
+            },
+            {
+              "name": "prefix",
+              "type": "string",
+              "desc": "Префикс или TTL записи"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"editMain\"\n\"params\":{\n\"domain\":\"test32132.ru\"\n\"action\":\"edit\"\n\"index\":0\n\"type\":\"A\"\n\"value\":\"mx1.speweb.ru.\"\n\"prefix\":0\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "domains/dns"
+      ]
+    },
+    {
+      "section": "vh/partnerProgram",
+      "path": "https://api.sweb.ru/vh/partnerProgram",
+      "auth": true,
+      "titles": [
+        "Партнерская программа"
+      ],
+      "description": "Партнерская программа",
+      "methods": [
+        {
+          "name": "createOrderVh",
+          "description": "Создание заказа для стандартных тарифных планов",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "Email"
+            },
+            {
+              "name": "tariffId",
+              "type": "integer",
+              "desc": "ID тарифного плана"
+            },
+            {
+              "name": "period",
+              "type": "integer",
+              "desc": "период оплаты"
+            },
+            {
+              "name": "login",
+              "type": "string",
+              "desc": "желаемый логин (необязательно)"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "желаемый пароль (необязательно)"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createOrderVh\"\n\"params\":{\n\"email\":\"test@gmail.com\"\n\"tariffId\":123\n\"period\":1\n}\n}"
+        },
+        {
+          "name": "checkLogin",
+          "description": "Проверка логина для нового пользователя",
+          "params": [
+            {
+              "name": "login",
+              "type": "string",
+              "desc": "логин"
+            }
+          ],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"checkLogin\"\n\"params\":{\n\"stringLogin\":\"newlogin123\"\n}\n}"
+        },
+        {
+          "name": "createOrderVip",
+          "description": "Создание заказа для VIP тарифных планов",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "Email"
+            },
+            {
+              "name": "tariffId",
+              "type": "integer",
+              "desc": "ID тарифного плана"
+            },
+            {
+              "name": "period",
+              "type": "integer",
+              "desc": "период оплаты"
+            },
+            {
+              "name": "login",
+              "type": "string",
+              "desc": "желаемый логин (необязательно)"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "желаемый пароль (необязательно)"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createOrderVip\"\n\"params\":{\n\"email\":\"test@gmail.com\"\n\"tariffId\":123\n\"period\":1\n}\n}"
+        },
+        {
+          "name": "createOrderVps",
+          "description": "Создание заказа для VPS тарифных планов",
+          "params": [
+            {
+              "name": "email",
+              "type": "string",
+              "desc": "Email"
+            },
+            {
+              "name": "tariffId",
+              "type": "integer",
+              "desc": "ID тарифного плана"
+            },
+            {
+              "name": "distributiveId",
+              "type": "integer",
+              "desc": "ID дистрибутива ОС из vpsOsConfig"
+            },
+            {
+              "name": "period",
+              "type": "integer",
+              "desc": "период оплаты"
+            },
+            {
+              "name": "login",
+              "type": "string",
+              "desc": "желаемый логин (необязательно)"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "desc": "желаемый пароль (необязательно)"
+            },
+            {
+              "name": "datacenter",
+              "type": "integer",
+              "desc": "датацентр"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"createOrderVps\"\n\"params\":{\n\"email\":\"test@gmail.com\"\n\"tariffId\":123\n\"distributiveId\":32\n\"period\":1\n\"datacenter\":1\n}\n}"
+        },
+        {
+          "name": "standardPlans",
+          "description": "Получение списка доступных стандартных тарифов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"standardPlans\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "vipPlans",
+          "description": "Получение списка доступных VIP тарифов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"vipPlans\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "vpsOsConfig",
+          "description": "Получение списка доступных дистрибутивов, ISP-лицензий, тарифных планов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"vpsOsConfig\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "startPartnership",
+          "description": "Нажатие на кнопку 'Стать партнером'. Создает партнера без реквизитов",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"startPartnership\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "fillPartnerRequisites",
+          "description": "Заполнение реквизитов партнера",
+          "params": [
+            {
+              "name": "inn",
+              "type": "string",
+              "desc": "ИНН"
+            },
+            {
+              "name": "snils",
+              "type": "string",
+              "desc": "СНИЛС"
+            },
+            {
+              "name": "regAddress",
+              "type": "string",
+              "desc": "адрес регистрации"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"fillPartnerRequisites\"\n\"params\":{\n\"inn\":\"702304877363\"\n\"snils\":\"121-012-345 10\"\n\"regAddress\":\"проспект Мира, 1\"\n}\n}"
+        },
+        {
+          "name": "getTypesAdvertMaterials",
+          "description": "Запрос типов рекламных материалов",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getTypesAdvertMaterials\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getAdvertMaterials",
+          "description": "Возвращает все банеры указанного типа",
+          "params": [
+            {
+              "name": "type",
+              "type": "string",
+              "desc": "тип баннера, соответствует значению value из ответа метода getTypesAdvertMaterials()"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getAdvertMaterials\"\n\"params\":{\n\"type\":\"160x600\"\n}\n}"
+        },
+        {
+          "name": "getPartnerClientsList",
+          "description": "Получение отфильтрованных данных в виде массива с детализацией по клиентам партнера",
+          "params": [
+            {
+              "name": "filterStatus",
+              "type": "integer",
+              "desc": "статус привлеченного клиента, по которому нужно отфильтровать"
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы с 1"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPartnerClientsList\"\n\"params\":{\n\"filterStatus\":-1\n\"page\":1\n}\n}"
+        },
+        {
+          "name": "getPartnerClientCard",
+          "description": "Получение подробной информации о клиенте",
+          "params": [
+            {
+              "name": "clientId",
+              "type": "string",
+              "desc": "MD5 логина клиента партнера"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPartnerClientCard\"\n\"params\":{\n\"clientId\":\"1e19f8c50471077460087273b9026331\"\n}\n}"
+        },
+        {
+          "name": "savePartnerClientComment",
+          "description": "Сохраняет изменение комментария к клиенту партнера",
+          "params": [
+            {
+              "name": "clientId",
+              "type": "string",
+              "desc": "MD5 логина клиента партнера"
+            },
+            {
+              "name": "comment",
+              "type": "string",
+              "desc": "комментарий к клиенту"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"savePartnerClientComment\"\n\"params\":{\n\"clientId\":\"1e19f8c50471077460087273b9026331\"\n\"comment\":\"тест\"\n}\n}"
+        },
+        {
+          "name": "getPartnerClientLogEvents",
+          "description": "Выводит лог событий по клиентам партнера с пагинацией",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы с 1"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPartnerClientLogEvents\"\n\"params\":{\n\"page\":1\n}\n}"
+        },
+        {
+          "name": "getPartnerClientLogFinance",
+          "description": "Выводит лог детализацию по балансу по клиентам партнера с пагинацией (события, которые касаются финансов)",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы с 1"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPartnerClientLogFinance\"\n\"params\":{\n\"page\":1\n}\n}"
+        },
+        {
+          "name": "sendWithdrawalOrder",
+          "description": "Отправка заказа на вывод партнерского вознаграждения",
+          "params": [
+            {
+              "name": "orderType",
+              "type": "integer",
+              "desc": "1 - вывод на расчетный счет; 2 - вывод на баланс, 3 - скидка на хостинг (только для физ. лиц)"
+            },
+            {
+              "name": "countMoney",
+              "type": "number",
+              "desc": "сумма к выводу"
+            },
+            {
+              "name": "reqUserName",
+              "type": "string",
+              "desc": "ваши Ф.И.О. (обязательно только для физ. лица при выводе на р/с)"
+            },
+            {
+              "name": "reqPayPurpose",
+              "type": "string",
+              "desc": "назначение платежа"
+            },
+            {
+              "name": "reqCheckAccount",
+              "type": "string",
+              "desc": "расчетный счет"
+            },
+            {
+              "name": "reqBankName",
+              "type": "string",
+              "desc": "наименование банка"
+            },
+            {
+              "name": "reqBIC",
+              "type": "string",
+              "desc": "БИК"
+            },
+            {
+              "name": "reqCorrAccount",
+              "type": "string",
+              "desc": "к/с"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"sendWithdrawalOrder\"\n\"params\":{\n\"orderType\":3\n\"countMoney\":199.01\n\"reqUserName\":\"Малышева Инна Александровна\"\n\"reqPayPurpose\":\"Вывод средств\"\n\"reqCheckAccount\":\"40700010500024458823\"\n\"reqBankName\":\"Петербургский филиал АЮ ЮниКредит\"\n\"reqBIC\":\"044030899\"\n\"reqCorrAccount\":\"30101810800000000858\"\n}\n}"
+        },
+        {
+          "name": "getRequisitesWithdrawal",
+          "description": "Возвращает сохраненные ранее реквизиты для вывода средств. Зависит от типа аккаунта",
+          "params": [],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getRequisitesWithdrawal\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getStatistic",
+          "description": "Возвращает статистику по реферальным сайтам",
+          "params": [
+            {
+              "name": "site",
+              "type": "string",
+              "desc": "реферальный сайт"
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "desc": "год"
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "desc": "месяц"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getStatistic\"\n\"params\":{\n\"site\":\"mysite.ru\"\n\"year\":2023\n\"month\":3\n}\n}"
+        },
+        {
+          "name": "getLinkStatistics",
+          "description": "Возвращает статистику по реферальной ссылке",
+          "params": [
+            {
+              "name": "year",
+              "type": "integer",
+              "desc": "год"
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "desc": "месяц"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getLinkStatistics\"\n\"params\":{\n\"year\":2023\n\"month\":3\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "partner-program"
+      ]
+    },
+    {
+      "section": "vh/referralProgram",
+      "path": "https://api.sweb.ru/vh/referralProgram",
+      "auth": true,
+      "titles": [
+        "Реферальные сайты"
+      ],
+      "description": "Реферальные сайты",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Возвращает список реферальных сайтов клиента",
+          "params": [
+            {
+              "name": "page",
+              "type": "integer",
+              "desc": "номер страницы, начиная с 1"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "desc": "количество записей на странице"
+            }
+          ],
+          "response_type": "object",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{\n\"page\":1\n\"limit\":20\n}\n}"
+        },
+        {
+          "name": "removeReferralSite",
+          "description": "Удаляет реферальный сайт клиента",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "идентификатор сайта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"removeReferralSite\"\n\"params\":{\n\"id\":1664\n}\n}"
+        },
+        {
+          "name": "confirmReferralSite",
+          "description": "Попытка подтверждения реферального сайта",
+          "params": [
+            {
+              "name": "id",
+              "type": "integer",
+              "desc": "id реферального сайта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"confirmReferralSite\"\n\"params\":{\n\"id\":1664\n}\n}"
+        },
+        {
+          "name": "addReferralSite",
+          "description": "Добавляет реферальный сайт",
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "desc": "домен реферального сайта"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"addReferralSite\"\n\"params\":{\n\"domain\":\"mysite.ru\"\n}\n}"
+        }
+      ],
+      "doc_pages": [
+        "referral-program"
+      ]
+    },
+    {
+      "section": "pay",
+      "path": "https://api.sweb.ru/pay",
+      "auth": true,
+      "titles": [
+        "Pay"
+      ],
+      "description": "Оплата",
+      "methods": [
+        {
+          "name": "index",
+          "description": "Информация о балансе",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"index\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "isAutopaymentEnable",
+          "description": "Включен или нет автоплатеж на аккаунте",
+          "params": [],
+          "response_type": "boolean",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"isAutopaymentEnable\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getPayRecommendations",
+          "description": "Получение рекомендаций к оплате",
+          "params": [
+            {
+              "name": "addBalanceRecommendations",
+              "type": "boolean",
+              "desc": "true - отображать рекомендации по пополнению баланса, false - не отображать"
+            }
+          ],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getPayRecommendations\"\n\"params\":{\n\"addBalanceRecommendations\":\"false\"\n}\n}"
+        },
+        {
+          "name": "getRecommendationTotalCost",
+          "description": "Возвращает полную сумму, рекомендованную к оплате",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getRecommendationTotalCost\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getUpcomingPaymentsVh",
+          "description": "Возвращает информацию о предстоящих платежах для пользователей VH",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getUpcomingPaymentsVh\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "changeDeferment",
+          "description": "Включить/выключить отсрочку",
+          "params": [
+            {
+              "name": "turnOn",
+              "type": "boolean",
+              "desc": "true - включить, false - выключить"
+            }
+          ],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"changeDeferment\"\n\"params\":{\n\"turnOn\":\"false\"\n}\n}"
+        },
+        {
+          "name": "getRemainsDate",
+          "description": "Дата, до которой хватит денег на счету",
+          "params": [],
+          "response_type": "string",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getRemainsDate\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getRemainsDays",
+          "description": "Количество дней до блокировки",
+          "params": [],
+          "response_type": "integer",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getRemainsDays\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getBalance",
+          "description": "Информация о балансе",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getBalance\"\n\"params\":{}\n}"
+        },
+        {
+          "name": "getActiveReserves",
+          "description": "Детальная информация о заблокированных средствах",
+          "params": [],
+          "response_type": "array",
+          "example_request": "{\n\"jsonrpc\":\"2.0\"\n\"method\":\"getActiveReserves\"\n\"params\":{}\n}"
+        }
+      ],
+      "doc_pages": [
+        "pay"
+      ]
+    }
+  ],
+  "_errors": []
+}

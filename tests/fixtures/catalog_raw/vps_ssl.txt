@@ -1,0 +1,589 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Управление VPS
+Бэкапы
+SSL
+Локальная сеть
+IP-адреса
+DBaaS
+Балансировщик
+Облачные бэкапы
+Мониторинг
+Мониторинг. Проверки
+Мониторинг. Контакты
+Домены
+Партнерская программа
+Оплата и финансы
+SSL
+объект
+описание
+SSL для VPS
+применяемость
+VPS
+путь к объекту
+POST https://api.sweb.ru/vps/ssl
+требование к авторизации
+да
+список методов
+index;
+getOrderList;
+download;
+editAutoprolong;
+removeCertificate;
+getProlongInfo;
+orderSubmit.
+index
+метод
+описание
+Возвращает список сертификатов пользователя
+возвращаемые значения в свойствах элементов массива
+'list' array Список сертификатов, со следующими свойствами:
+'id' int ID сертификата
+'status' string Статус
+'ip' string|null IP (только для VH)
+'domain' string Домен
+'name' string Название
+'valid_to' string Дата действия
+'prolong_available' int Доступно продление
+'autoprolong' bool Включено автопродление
+'autoprolongAllowed' bool Доступно автопродление
+'autoprolongAddition' array Дополнительная информация по автопродлению
+'filterInfo' array Информация о странице
+параметры в запросе
+page
+integer
+Начиная с 1
+perPage
+integer
+Кол-во записей на странице
+orderField
+string
+Поле для сортировки: 'id', 'valid_to', 'fqdn', 'status', 'ip'
+orderDirect
+string
+Направление сортировки: 'asc' или 'desc'
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"index"
+"params":{
+"page":1
+"perPage":20
+"orderField":"id"
+"orderDirect":"desc"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"682757755208715.WdbspYWtaL"
+"result":[
+{
+"list":[
+{
+"id":622297
+"status":"Заказ в обработке"
+"ip":NULL
+"domain":"www.kommersant.ru"
+"name":"GlobalSign AlphaSSL"
+"valid_to":NULL
+"prolong_available":0
+"autoprolong":true
+"autoprolongAllowed":false
+"autoprolongAddition":{
+"id":"35"
+"name":"GlobalSign AlphaSSL"
+"full_name":"GlobalSign AlphaSSL на 1 год"
+"price":1900
+}
+"isFree":true
+}
+{
+"id":620567
+"status":"Заказ в обработке"
+"ip":NULL
+"domain":"www.mail.ru"
+"name":"GlobalSign AlphaSSL"
+"valid_to":NULL
+"prolong_available":0
+"autoprolong":true
+"autoprolongAllowed":false
+"autoprolongAddition":{
+"id":"36"
+"name":"GlobalSign AlphaSSL"
+"full_name":"GlobalSign AlphaSSL на 1 год"
+"price":1900
+}
+"isFree":true
+}
+]
+"filterInfo":{
+"page":1
+"perPage":20
+"orderField":"id"
+"orderDirect":"desc"
+"totalCount":8
+}
+}
+]
+}
+
+getOrderList
+метод
+описание
+Получение списка сертификатов доступных для заказа
+возвращаемые значения в свойствах элементов массива
+'id' int ID сертификата
+'name' string Название
+'type' string Тип
+'advantage_text' string Описание
+'persons' array Для каких доменных персон
+'advantages' string[] Описание по-строчно
+'periods' array Периоды
+'prices' array|null Цены
+'prices_old' array|null Старые цены
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getOrderList"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"684869844074974.VHxMTXhvlT"
+"result":[
+{
+"id":"12"
+"name":"GlobalSign AlphaSSL"
+"type":"dv"
+"advantage_text":"Подтверждает домен"
+"persons":[
+"u"
+"f"
+"ip"
+]
+"advantages":[
+"для <b>юр.</b>/<b>физ.</b> <b>лиц</b> и <b>ИП</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$10K</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"1900.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"7"
+"name":"GlobalSign DomainSSL"
+"type":"dv"
+"advantage_text":"Подтверждает домен"
+"persons":[
+"u"
+"f"
+"ip"
+]
+"advantages":[
+"для <b>юр.</b>/<b>физ.</b> <b>лиц</b> и <b>ИП</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$10K</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"4100.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"9"
+"name":"GlobalSign OrganizationSSL"
+"type":"ov"
+"advantage_text":"Подтверждает организацию"
+"persons":[
+"u"
+]
+"advantages":[
+"для <b>юр.</b> <b>лиц</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$1,25M</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"6750.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"8"
+"name":"GlobalSign DomainSSL WildCard"
+"type":"dv"
+"advantage_text":"Домен и все поддомены"
+"persons":[
+"u"
+"f"
+"ip"
+]
+"advantages":[
+"для <b>юр.</b>/<b>физ.</b> <b>лиц</b> и <b>ИП</b>"
+"<b>wildcard</b>"
+"гарантия <b>$10K</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"11450.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"10"
+"name":"GlobalSign OrganizationSSL WildCard"
+"type":"ov"
+"advantage_text":"Домен и все поддомены"
+"persons":[
+"u"
+]
+"advantages":[
+"для <b>юр.</b> <b>лиц</b>"
+"<b>wildcard</b>"
+"гарантия <b>$1,25M</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"17520.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+{
+"id":"11"
+"name":"GlobalSign ExtendedSSL"
+"type":"ev"
+"advantage_text":"Имя компании в строке браузера"
+"persons":[
+"u"
+]
+"advantages":[
+"для <b>юр.</b> <b>лиц</b>"
+"количество доменов <b>1d + www</b>"
+"гарантия <b>$1,5M</b>"
+]
+"periods":[
+"12"
+]
+"prices":{
+"12":"17550.00"
+}
+"prices_old":NULL
+"autoprolongAddition":NULL
+}
+]
+}
+
+download
+метод
+описание
+Возвращает архив с файлами сертификата
+возвращаемые значения в свойствах элементов массива
+'mimetype' string MIME-тип данных
+'metadata' array Метаданные
+'content' string Контент
+'name' string Название файла
+параметры в запросе
+id
+integer
+Идентификатор сертификата
+password
+string
+Пароль от аккаунта
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"download"
+"params":{
+"id":348533
+"password":"........"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"988334789676080.gHqCDpxirZ"
+"result":[
+{
+"mimetype":"application/zip;base64"
+"metadata":[]
+"content":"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"
+"name":"test.ru.2023.348533.zip"
+}
+]
+}
+
+editAutoprolong
+метод
+описание
+Изменение режима автопродления сертификата
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+certificateId
+integer
+Идентификатор сертификата
+autoprolong
+integer
+Автопроделние (0 или 1)
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"editAutoprolong"
+"params":{
+"certificateId":348533
+"autoprolong":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"399104604799693.DfhXfloKvw"
+"result":1
+}
+
+removeCertificate
+метод
+описание
+Удаляет сертификат
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+certificateId
+integer
+Идентификатор сертификата
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"removeCertificate"
+"params":{
+"certificateId":348533
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"174304909077618.VxtGSJLQZP"
+"result":1
+}
+
+getProlongInfo
+метод
+описание
+Получение информации о вариантах продления сертификата
+возвращаемые значения в свойствах элементов массива
+'currentCertificateId' int Идентификатор сертификата
+'orderData' array Информация для заказа
+'prices' array Цены
+'ids' array ID сертификатов
+'title' string Название
+'isFreeCertificate' bool Флаг бесплатного сертификата
+параметры в запросе
+certificateId
+integer
+Идентификатор сертификата
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getProlongInfo"
+"params":{
+"certificateId":348533
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"437174423373988.ZmMwSXZXRw"
+"result":[
+{
+"currentCertificateId":348533
+"orderData":{
+"domain":"test.ru"
+"sub_domain":NULL
+"person_id":"360120"
+"mailbox":"admin@test.ru"
+"company_link":""
+"nic_customer_id":"777"
+"auth_type":NULL
+"nic_order_id":NULL
+"is_machine":"N"
+}
+"prices":{
+"12":"1900.00"
+}
+"ids":{
+"12":"35"
+}
+"title":"GlobalSign AlphaSSL"
+"isFreeCertificate":false
+}
+]
+}
+
+orderSubmit
+метод
+описание
+Отправка заказа
+возвращаемое значение
+1 - успешно, 0 - ошибка, 2 - заказ ушел на ручную обработку
+параметры в запросе
+domain
+string
+Домен
+certificateId
+integer
+Идентификатор сертификата
+certificateConfirmMail
+string
+Email для подтверждения сертификата
+personId
+integer
+ID доменной персоны
+companyPageLink
+string
+Ссылка на страницу о компании
+subdomain
+string
+Поддомен
+autoprolong
+integer
+Автопродление
+oldCertificateId
+integer
+Старый id доменной персоны
+fromProlongation
+boolean
+Отметка, что заказ сделан из конфирмации продления
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"orderSubmit"
+"params":{
+"domain":"test.ru"
+"certificateId":348533
+"certificateConfirmMail":"admin@test.ru"
+"personId":360129
+"companyPageLink":NULL
+"subdomain":NULL
+"autoprolong":1
+"oldCertificateId":NULL
+"fromProlongation":NULL
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"982234395405069.UlNkdwuYiD"
+"result":1
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.

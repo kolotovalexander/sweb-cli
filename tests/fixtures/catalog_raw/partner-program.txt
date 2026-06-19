@@ -1,0 +1,1755 @@
+API Портал
+sweb.ru
+Инструкция
+Примеры использования API
+Виртуальный хостинг
+VPS
+Домены
+Партнерская программа
+Партнерская программа
+Реферальные сайты
+Оплата и финансы
+Партнерская программа
+объект
+описание
+Партнерская программа
+применяемость
+Партнерская программа
+путь к объекту
+POST https://api.sweb.ru/vh/partnerProgram
+требование к авторизации
+да
+список методов
+createOrderVh;
+checkLogin;
+createOrderVip;
+createOrderVps;
+standardPlans;
+vipPlans;
+vpsOsConfig;
+startPartnership;
+fillPartnerRequisites;
+getTypesAdvertMaterials;
+getAdvertMaterials;
+getPartnerClientsList;
+getPartnerClientCard;
+savePartnerClientComment;
+getPartnerClientLogEvents;
+getPartnerClientLogFinance;
+sendWithdrawalOrder;
+getRequisitesWithdrawal;
+getStatistic;
+getLinkStatistics.
+createOrderVh
+метод
+описание
+Создание заказа для стандартных тарифных планов
+возвращаемые значения в свойствах объекта
+'login' string Логин
+'password' string Пароль
+параметры в запросе
+email
+string
+Email
+tariffId
+integer
+ID тарифного плана
+period
+integer
+период оплаты
+login
+string
+желаемый логин (необязательно)
+password
+string
+желаемый пароль (необязательно)
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createOrderVh"
+"params":{
+"email":"test@gmail.com"
+"tariffId":123
+"period":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"844356354284302.xbjjRuMsmJ"
+"result":{
+"login":"in****ly82"
+"password":"......"
+}
+}
+
+checkLogin
+метод
+описание
+Проверка логина для нового пользователя
+возвращаемое значение
+проверка логина для нового пользователя
+параметры в запросе
+login
+string
+логин
+тип данных в ответе
+boolean
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"checkLogin"
+"params":{
+"stringLogin":"newlogin123"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"202649118825331.wzYyXGwZPj"
+"result":true
+}
+
+createOrderVip
+метод
+описание
+Создание заказа для VIP тарифных планов
+возвращаемые значения в свойствах объекта
+'login' string Логин
+'password' string Пароль
+параметры в запросе
+email
+string
+Email
+tariffId
+integer
+ID тарифного плана
+period
+integer
+период оплаты
+login
+string
+желаемый логин (необязательно)
+password
+string
+желаемый пароль (необязательно)
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createOrderVip"
+"params":{
+"email":"test@gmail.com"
+"tariffId":123
+"period":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"802843881839174.vPcaMNHMbS"
+"result":{
+"login":"in****ly82"
+"password":"......"
+}
+}
+
+createOrderVps
+метод
+описание
+Создание заказа для VPS тарифных планов
+возвращаемые значения в свойствах объекта
+'login' string Логин
+'password' string Пароль
+параметры в запросе
+email
+string
+Email
+tariffId
+integer
+ID тарифного плана
+distributiveId
+integer
+ID дистрибутива ОС из vpsOsConfig
+period
+integer
+период оплаты
+login
+string
+желаемый логин (необязательно)
+password
+string
+желаемый пароль (необязательно)
+datacenter
+integer
+датацентр
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"createOrderVps"
+"params":{
+"email":"test@gmail.com"
+"tariffId":123
+"distributiveId":32
+"period":1
+"datacenter":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"664140142100350.RWISSgPGJz"
+"result":{
+"login":"in****ly82"
+"password":"......"
+}
+}
+
+standardPlans
+метод
+описание
+Получение списка доступных стандартных тарифов
+возвращаемые значения в свойствах элементов массива
+'id' int ID тарифа
+'name' string Название
+'sites' int Количество сайтов
+'disk' int Место в ГБ
+'dbCount' int Количество баз данных >=512 = бесконечность
+'mailCount' int Количество почтовых ящиков >=1024 = бесконечность
+'ftpCount' int Количество FTP-аккаунтов >=1024 = бесконечность
+'period' array периоды оплаты:
+'length' int Период в месяцах
+'price' int Стоимость за период
+'ssl' int Количество SSL в подарок
+'domain' int Количество доменов в подарок
+'domainZone' string Доменные зоны, которые идут в подарок
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"standardPlans"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"575906583648111.YfWvqGzEOJ"
+"result":[
+{
+"id":"7110"
+"name":"Взлёт"
+"sites":5
+"disk":5
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":199
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":1908
+"ssl":1
+"domain":1
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+{
+"id":"7112"
+"name":"Ракета"
+"sites":10
+"disk":10
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":339
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":3348
+"ssl":1
+"domain":2
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+{
+"id":"7114"
+"name":"Космос"
+"sites":20
+"disk":15
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":549
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":5748
+"ssl":1
+"domain":3
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+]
+}
+
+vipPlans
+метод
+описание
+Получение списка доступных VIP тарифов
+возвращаемые значения в свойствах элементов массива
+'id' int ID тарифа
+'name' string Название
+'sites' int Количество сайтов
+'disk' int Место в ГБ
+'dbCount' int Количество баз данных >=512 = бесконечность
+'mailCount' int Количество почтовых ящиков >=1024 = бесконечность
+'ftpCount' int Количество FTP-аккаунтов >=1024 = бесконечность
+'period' array периоды оплаты:
+'length' int Период в месяцах
+'price' int Стоимость за период
+'ssl' int Количество SSL в подарок
+'domain' int Количество доменов в подарок
+'domainZone' string Доменные зоны, которые идут в подарок
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"vipPlans"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"479631371830860.QAKTzFGlCN"
+"result":[
+{
+"id":"7116"
+"name":"Реактивный-20"
+"sites":20
+"disk":20
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":999
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":9588
+"ssl":1
+"domain":4
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+{
+"id":"7250"
+"name":"Реактивный-40"
+"sites":2500
+"disk":40
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":1999
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":18588
+"ssl":1
+"domain":5
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+{
+"id":"7254"
+"name":"Реактивный-80"
+"sites":2500
+"disk":80
+"dbCount":512
+"mailCount":1025
+"ftpCount":1025
+"period":[
+{
+"length":1
+"price":2999
+"ssl":1
+"domain":0
+"domainZone":""
+}
+{
+"length":12
+"price":28188
+"ssl":1
+"domain":6
+"domainZone":".ru, .рф, .online, .shop, .spb.ru"
+}
+]
+}
+]
+}
+
+vpsOsConfig
+метод
+описание
+Получение списка доступных дистрибутивов, ISP-лицензий, тарифных планов
+возвращаемые значения в свойствах элементов массива
+'vpsPlans' array Тарифные планы
+Каждый тарифный план содержит массив значений:
+'id' int id тарифного плана
+'ts_create' string дата и время создания в формате YYYY-MM-DD HH:MM:SS
+'ts_update' string дата и время обновления в формате YYYY-MM-DD HH:MM:SS
+'billing_id' string id услуги
+'category_id' string id категории тарифного плана
+'name' string название тарифа
+'price_per_month' int стоимость одного месяца при помесячной оплате
+'parent_plan_id' int|null id родительского тарифного плана
+'cpu_cores' string кол-во ядер
+'ram' string кол-во оперативной памяти
+'disk_type' string тип диска
+'volume_disk' string ёмкость диска
+'units' string кол-во занимаемых юнитов
+'is_promo' string является ли промо-трифом (0 - не является)
+'package_duration' string длительность пакета в месяцах
+'constructor' string относится ли тариф к категории Конструктор сайтов (N - не относится)
+'year_price_per_month' int стоимость одного месяца в годовом пакете
+'category' string название категории тарифного плана
+'datacenters' array массив из id дата-центров
+'price_per_month_promo' int стоимость месяца промо-версии тарифа при помесячной оплате
+'year_price_per_month_promo' int стоимость месяца промо-версии тарифа в годовом пакете
+'selectOs' array Операционные системы
+Каждая ОС содержит массив значений:
+'id' string id операционной системы
+'name' string название ОС
+'description' string более подробное название ОС
+'order' string порядковый номер для сортировки в списке
+'url' string|null ссылка на страницу с информацией об ОС
+'full_description' string|null полное подробное описание
+'plan_id' string id тарифного плана по умолчанию
+'os_distribution_id' string id сборки
+'panel_type' array массив названий доступных панелей управления (empty- без ПУ)
+'selectPanel' array Панели управления
+Каждая панель управления содержит массив значений:
+'id' string id панели управления
+'name' string алиас названия
+'description' string полное название
+'order' string порядковый номер для сортировки в списке
+'creation_time' string|null диапазон времени установки (в минутах)
+'url' string|null ссылка на страницу с информацией о панели управления
+'full_description' string|null полное подробне описание
+'plan_id' string id тарифного плана по умолчанию для данной панели
+'os_distribution_id' string id сборки
+'action' int действует ли акция на данную панель управления (0 - нет акции)
+'price' int текущая стоимость панели управления в месяц с учетом активности акции (0 - бесплатно)
+'old_price' int базовая стоимость панели управления без акции
+'osPanel' array Дистрибутивы (операционная система+панель) distributive передается в createOrderVps
+Каждый дистрибутив содержит массив значений:
+'distributive' string id дистрибутива
+'os' string id операционной системы
+'panel' string id панели
+'availablePlanIds' array массив из id тарифных планов доступных с этим дистрибутивом
+'minRam' int минимальное кол-во ОЗУ (Гб)
+'minStorage' int минимальный объем на диске
+'datacenters' array Доступные дата-центры
+Каждый дата-центр содержит массив значений:
+'id' string id дата-центра
+'name' string алиас названия (например, spb, msk)
+'location' string название местоположения (например, Санкт-Петербург)
+'site_name' string название дата-центра для пользователей
+'categories' array Категории тарифных планов
+Каждая категория содержит массив значений:
+'id' string id категории
+'slug' string алиас категории
+'name' string название категории для пользователей
+'prior' string порядковый номер для сортировки в списке
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"vpsOsConfig"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"170619999396108.NkFFAoclIu"
+"result":{
+"vpsPlans":[
+{
+"id":4
+"ts_create":"2015-09-29 13:43:43"
+"ts_update":"2021-09-22 11:48:03"
+"billing_id":"597"
+"category_id":"1"
+"name":"KVM-10"
+"price_per_month":349
+"parent_plan_id":NULL
+"cpu_cores":"2"
+"ram":"1024"
+"disk_type":"NVMe"
+"volume_disk":"10 ГБ"
+"units":"1"
+"is_promo":"0"
+"package_duration":"1"
+"constructor":"N"
+"year_price_per_month":299
+"category":"nvme"
+"datacenters":[
+1
+2
+]
+"price_per_month_promo":239
+"year_price_per_month_promo":239
+}
+{
+"id":42
+"ts_create":"2021-11-22 14:18:18"
+"ts_update":NULL
+"billing_id":"1606"
+"category_id":"3"
+"name":"TURBO-160"
+"price_per_month":4099
+"parent_plan_id":NULL
+"cpu_cores":"4"
+"ram":"8192"
+"disk_type":"NVMe"
+"volume_disk":"160 ГБ"
+"units":"16"
+"is_promo":"0"
+"package_duration":"1"
+"constructor":"N"
+"year_price_per_month":3299
+"category":"turbo"
+"datacenters":[
+1
+2
+]
+"price_per_month_promo":2639
+"year_price_per_month_promo":2639
+}
+]
+"selectOs":[
+{
+"id":"20"
+"name":"ubuntu-20-04"
+"description":"Ubuntu 20.04 LTS"
+"order":"1"
+"url":NULL
+"full_description":NULL
+"plan_id":"4"
+"os_distribution_id":"32"
+"panel_type":[
+"empty"
+"isp"
+"docker"
+"nodejs"
+"rocket"
+"gitlab"
+"hestia"
+"nextcloud"
+"fastpanel"
+"minecraft"
+]
+}
+{
+"id":"19"
+"name":"bitrix-auto-centos-7"
+"description":"BitrixVM 7"
+"order":"104"
+"url":"https://sweb.ru/vds/bitrix/"
+"full_description":"Готовое решение для продуктов на 1С-Битрикс"
+"plan_id":"6"
+"os_distribution_id":"30"
+"panel_type":[
+"empty"
+]
+}
+]
+"selectPanel":[
+{
+"id":"7"
+"name":"empty"
+"description":"Без ПО"
+"order":"0"
+"creation_time":NULL
+"url":NULL
+"full_description":NULL
+"plan_id":"5"
+"os_distribution_id":"0"
+"action":0
+"price":0
+"old_price":0
+}
+{
+"id":"4"
+"name":"vps_isp6_lite"
+"description":"ISPmanager 6 Lite"
+"order":"2"
+"creation_time":"20-30"
+"url":"https://help.sweb.ru/entry/728/"
+"full_description":"Популярная панель управления сервером, 10 сайтов"
+"plan_id":"5"
+"os_distribution_id":"77"
+"action":0
+"price":300
+"old_price":300
+}
+{
+"id":"14"
+"name":"fastpanel"
+"description":"FASTPANEL"
+"order":"6"
+"creation_time":"10-15"
+"url":"https://help.sweb.ru/entry/1223/"
+"full_description":"Бесплатная панель управления сервером"
+"plan_id":"5"
+"os_distribution_id":"76"
+"action":0
+"price":0
+"old_price":0
+}
+{
+"id":"15"
+"name":"minecraft"
+"description":"Minecraft JE Server"
+"order":"11"
+"creation_time":"10-15"
+"url":"https://sweb.ru/vds/minecraft/"
+"full_description":"Сервер игры Minecraft Java Edition"
+"plan_id":"6"
+"os_distribution_id":"89"
+"action":0
+"price":0
+"old_price":0
+}
+]
+"osPanel":[
+{
+"distributive":"8"
+"os":"4"
+"panel":"7"
+"availablePlanIds":[
+4
+5
+6
+12
+14
+26
+28
+34
+38
+42
+]
+"minRam":0
+"minStorage":0
+}
+{
+"distributive":"68"
+"os":"15"
+"panel":"12"
+"availablePlanIds":[
+4
+5
+6
+12
+14
+26
+28
+34
+38
+42
+]
+"minRam":0
+"minStorage":0
+}
+{
+"distributive":"89"
+"os":"20"
+"panel":"15"
+"availablePlanIds":[
+5
+6
+12
+14
+26
+28
+34
+38
+42
+]
+"minRam":2
+"minStorage":0
+}
+]
+"datacenters":[
+{
+"id":"1"
+"name":"spb"
+"location":"Санкт-Петербург"
+"site_name":"Дата-центр в СПБ"
+}
+{
+"id":"2"
+"name":"msk"
+"location":"Москва"
+"site_name":"Дата-центр в Москве"
+}
+]
+"categories":[
+{
+"id":"1"
+"slug":"nvme"
+"name":"VPS/VDS на NVMe (быстрые)"
+"prior":"1"
+}
+{
+"id":"4"
+"slug":"kit"
+"name":"Конфигуратор VPS/VDS"
+"prior":"4"
+}
+]
+}
+}
+
+startPartnership
+метод
+описание
+Нажатие на кнопку 'Стать партнером'. Создает партнера без реквизитов
+возвращаемое значение
+1 - успешно, 0 - ошибка
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"startPartnership"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"543521269327203.AXlTZFLSuP"
+"result":1
+}
+
+fillPartnerRequisites
+метод
+описание
+Заполнение реквизитов партнера
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+inn
+string
+ИНН
+snils
+string
+СНИЛС
+regAddress
+string
+адрес регистрации
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"fillPartnerRequisites"
+"params":{
+"inn":"702304877363"
+"snils":"121-012-345 10"
+"regAddress":"проспект Мира, 1"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"459566868767524.uRdxMIXWad"
+"result":1
+}
+
+getTypesAdvertMaterials
+метод
+описание
+Запрос типов рекламных материалов
+возвращаемые значения в свойствах элементов массива
+'name' string название рекламного баннера
+'value' string размеры в пикселях (либо значение all, означает все размеры)
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getTypesAdvertMaterials"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"803913247047776.iGCoYAEIdk"
+"result":[
+{
+"name":"Все"
+"value":"all"
+}
+{
+"name":"160x600"
+"value":"160x600"
+}
+{
+"name":"240x400"
+"value":"240x400"
+}
+{
+"name":"300x250"
+"value":"300x250"
+}
+{
+"name":"468x60"
+"value":"468x60"
+}
+{
+"name":"720-720"
+"value":"720-720"
+}
+{
+"name":"728x90"
+"value":"728x90"
+}
+{
+"name":"728х90"
+"value":"728х90"
+}
+]
+}
+
+getAdvertMaterials
+метод
+описание
+Возвращает все банеры указанного типа
+возвращаемые значения в свойствах элементов массива
+'sizes' string размеры в пикселях
+'filesize' string размер файла
+'code' string html-код для вставки
+'link' string ссылка с баннера
+параметры в запросе
+type
+string
+тип баннера, соответствует значению value из ответа метода getTypesAdvertMaterials()
+тип данных в ответе
+array
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getAdvertMaterials"
+"params":{
+"type":"160x600"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"862544496368590.ONcrCkcUbU"
+"result":[
+{
+"sizes":"160x600"
+"filesize":"29 КБ"
+"code":"<img src="https://s.sweb.ru/img/fast-support-1.gif" alt="fast-support-160х600" />"
+}
+{
+"sizes":"160x600"
+"filesize":"40,4 КБ"
+"code":"<img src="https://s.sweb.ru/img/secure-hosting-1.gif" alt="secure-hosting-160x600" />"
+}
+{
+"sizes":"160x600"
+"filesize":"84,04 КБ"
+"code":"<img src="https://s.sweb.ru/img/vps-banner-160х600.gif" alt="vps-banner-160х600" />"
+}
+]
+}
+
+getPartnerClientsList
+метод
+описание
+Получение отфильтрованных данных в виде массива с детализацией по клиентам партнера
+возвращаемые значения в свойствах объекта
+'list' array массив клиентов:
+'type' int тип клиента (1 - VH; 2 - VPS)
+'id' int id привлеченного клиента
+'cust_login' string сокращенный логин привлеченного клиента
+'ts' string дата регистрации
+'plan' array названия тарифных планов клиента. У клиента VH один тариф / у клиентов VPS может быть несколько
+'status' int статус привлеченного клиента. 0 - заблокирован; 1 - активный; 2 - тестовый
+'pays_month' float Начислено за последний месяц
+'pays_all' float Начислено всего
+'is_promo' bool промо тариф или нет. Вознаграждение начисляется если пользователь не промо
+'filterInfo' array массив параметров вывода списка клиентов:
+'page' int номер текущей страницы
+'perPage' int кол-во элементов на странице
+'totalCount' int общее кол-во элементов
+'filterStatus' int статус привлеченных клиентов, см. 'status' (-1 - все клиенты без фильтрации)
+параметры в запросе
+filterStatus
+integer
+статус привлеченного клиента, по которому нужно отфильтровать
+page
+integer
+номер страницы с 1
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPartnerClientsList"
+"params":{
+"filterStatus":-1
+"page":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"558371376741016.CxLLSvyBLP"
+"result":{
+"list":[
+{
+"type":1
+"id":"1e19f8c50471077460087273b9026331"
+"cust_login":"in****ly82"
+"ts":"14.03.2023"
+"plan":[
+"Взлёт"
+]
+"status":2
+"pays_month":0
+"pays_all":0
+"is_promo":false
+}
+]
+"filterInfo":{
+"page":1
+"perPage":20
+"totalCount":1
+"filterStatus":-1
+}
+}
+}
+
+getPartnerClientCard
+метод
+описание
+Получение подробной информации о клиенте
+возвращаемые значения в свойствах объекта
+'type' int тип клиента (1 - VH; 2 - VPS)
+'login' string сокращенный логин привлеченного клиента
+'id' string id клиента
+'contractNumber' string номер договора, если присутствует
+'regDate' string дата регистрации
+'planName' array названия тарифных планов клиента. У клиента VH один тариф / у клиентов VPS может быть несколько
+'amountsPeriod' float общая сумма начислений за клиента
+'amountsLastMonth' float сумма начислений за последний месяц
+'attraction' string способ привлечения
+'status' int статус клиента (0 - заблокирован; 1 - активный; 2 - тестовый)
+'comment' string комментарий
+параметры в запросе
+clientId
+string
+MD5 логина клиента партнера
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPartnerClientCard"
+"params":{
+"clientId":"1e19f8c50471077460087273b9026331"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"253263213368105.xSTsOdhWXP"
+"result":{
+"type":1
+"login":"in****ly82"
+"id":"1e19f8c50471077460087273b9026331"
+"contractNumber":""
+"regDate":"14.03.2023"
+"planName":[
+"Взлёт"
+]
+"amountsPeriod":0
+"amountsLastMonth":0
+"attraction":"MIMAIDAZ"
+"status":2
+"comment":""
+}
+}
+
+savePartnerClientComment
+метод
+описание
+Сохраняет изменение комментария к клиенту партнера
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+clientId
+string
+MD5 логина клиента партнера
+comment
+string
+комментарий к клиенту
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"savePartnerClientComment"
+"params":{
+"clientId":"1e19f8c50471077460087273b9026331"
+"comment":"тест"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"378191232064184.qnRLxqYqqT"
+"result":1
+}
+
+getPartnerClientLogEvents
+метод
+описание
+Выводит лог событий по клиентам партнера с пагинацией
+возвращаемые значения в свойствах объекта
+'list' array список событий:
+'ts' string дата события
+'eventName' string описание события
+'filterInfo' array параметры вывода лога событий:
+'page' int номер текущей страницы
+'perPage' int кол-во элементов на странице
+'totalCount' int общее кол-во элементов
+параметры в запросе
+page
+integer
+номер страницы с 1
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPartnerClientLogEvents"
+"params":{
+"page":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"796564696033845.PjNXSqRJCD"
+"result":{
+"list":[
+{
+"ts":"14.03.2023"
+"eventName":"регистрация клиента in****ly82 (#726460)"
+}
+]
+"filterInfo":{
+"page":1
+"perPage":20
+"totalCount":1
+}
+}
+}
+
+getPartnerClientLogFinance
+метод
+описание
+Выводит лог детализацию по балансу по клиентам партнера с пагинацией (события, которые касаются финансов)
+возвращаемые значения в свойствах объекта
+'list' array список событий:
+'ts' string дата события
+'eventName' string описание события
+'payment' string сумма вознаграждения
+'lock' string заблокированная сумма
+'withdrawal' string выведенная сумма
+'filterInfo' array параметры вывода лога событий:
+'page' int номер текущей страницы
+'perPage' int кол-во элементов на странице
+'totalCount' int общее кол-во элементов
+параметры в запросе
+page
+integer
+номер страницы с 1
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getPartnerClientLogFinance"
+"params":{
+"page":1
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"141668472466971.PaGToSkEfj"
+"result":{
+"list":[
+{
+"ts":"14.03.2023"
+"eventName":"оплата тарифа хостинга за 1 мес."
+"payment":""
+"lock":""
+"withdrawal":199
+}
+{
+"ts":"27.02.2023"
+"eventName":"отклонена заявка на вывод"
+"payment":""
+"lock":""
+"withdrawal":""
+}
+{
+"ts":"27.02.2023"
+"eventName":"отклонена заявка на вывод"
+"payment":""
+"lock":""
+"withdrawal":""
+}
+{
+"ts":"27.02.2023"
+"eventName":"оплата тарифа хостинга за 1 мес."
+"payment":""
+"lock":""
+"withdrawal":199
+}
+{
+"ts":"22.02.2023"
+"eventName":"отправлена заявка на вывод"
+"payment":""
+"lock":390
+"withdrawal":""
+}
+]
+"filterInfo":{
+"page":1
+"perPage":20
+"totalCount":201
+}
+}
+}
+
+sendWithdrawalOrder
+метод
+описание
+Отправка заказа на вывод партнерского вознаграждения
+возвращаемое значение
+1 - успешно, 0 - ошибка
+параметры в запросе
+orderType
+integer
+1 - вывод на расчетный счет; 2 - вывод на баланс, 3 - скидка на хостинг (только для физ. лиц)
+countMoney
+number
+сумма к выводу
+reqUserName
+string
+ваши Ф.И.О. (обязательно только для физ. лица при выводе на р/с)
+reqPayPurpose
+string
+назначение платежа
+reqCheckAccount
+string
+расчетный счет
+reqBankName
+string
+наименование банка
+reqBIC
+string
+БИК
+reqCorrAccount
+string
+к/с
+тип данных в ответе
+integer
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"sendWithdrawalOrder"
+"params":{
+"orderType":3
+"countMoney":199.01
+"reqUserName":"Малышева Инна Александровна"
+"reqPayPurpose":"Вывод средств"
+"reqCheckAccount":"40700010500024458823"
+"reqBankName":"Петербургский филиал АЮ ЮниКредит"
+"reqBIC":"044030899"
+"reqCorrAccount":"30101810800000000858"
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"117781303242561.eYjofFSWaP"
+"result":1
+}
+
+getRequisitesWithdrawal
+метод
+описание
+Возвращает сохраненные ранее реквизиты для вывода средств. Зависит от типа аккаунта
+возвращаемые значения в свойствах объекта
+'reqCheckAccount' string расчетный счет(реквизиты для вывода)
+'reqBankName' string наименование банка(реквизиты для вывода)
+'reqBIC' string БИК(реквизиты для вывода)
+'reqCorrAccount' string К/С(реквизиты для вывода)
+'reqUserName' string ваши ФИО(реквизиты для вывода)
+'balance' float партнерский баланс
+'orderTypes' array доступные типы вывода средств:
+'hosting' array для оплаты хостинга
+'score' array на расчетный счет
+'balance' array на баланс
+Каждый тип вывода средств содержит элементы:
+'type' string id типа вывода (1 - для оплаты хостинга; 2 - на баланс; 3 - на расчетный счет)
+'typeName' string алиас типа вывода (hosting, score, balance)
+'name' string название способа вывода средств
+'description' string описание данного способа вывода
+'enable' bool доступность способа
+'error' string ошибки, если присутствуют
+'minimumAmount' int минимально разрешенная сумма на вывод
+'sort' int порядковый номер для сортировки отображения
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getRequisitesWithdrawal"
+"params":{}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"611426970077734.JXDtldyovR"
+"result":{
+"reqCheckAccount":"40702810500024452823"
+"reqBankName":"Петербургский Филиал АО ЮниКредит Банка"
+"reqBIC":"044030858"
+"reqCorrAccount":"30101810800000000858"
+"reqUserName":"Иванов Петр Сидорович"
+"balance":2878.44
+"orderTypes":{
+"hosting":{
+"type":"3"
+"typeName":"hosting"
+"name":"Оплата тарифа хостинга (логин itstest)"
+"description":"от 199 Б за тариф «Взлёт»"
+"enable":true
+"error":""
+"minimumAmount":199
+"maximumMonthAmount":14
+"sort":1
+}
+"score":{
+"type":"1"
+"typeName":"score"
+"name":"На расчетный счет"
+"description":"от 390 рублей, в течение 5 рабочих дней"
+"enable":true
+"error":""
+"minimumAmount":390
+"sort":2
+}
+}
+}
+}
+
+getStatistic
+метод
+описание
+Возвращает статистику по реферальным сайтам
+возвращаемые значения в свойствах объекта
+'png' array данные для вывода в виде изображения в формате png:
+'mimetype' string MIME тип image/png;base64
+'metadata' array мета-данные
+'content' string содержимое в base64
+'name' string название файла
+'csv' array данные для вывода в виде таблицы в формате csv:
+'mimetype' string MIME тип application/csv;base64
+'metadata' array мета-данные
+'content' string содержимое в base64
+'name' string название файла
+'data' array данные для вывода гистограммы:
+0: string дата
+1: int кол-во регистраций
+2: int кол-во оплативших клиентов
+параметры в запросе
+site
+string
+реферальный сайт
+year
+integer
+год
+month
+integer
+месяц
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getStatistic"
+"params":{
+"site":"mysite.ru"
+"year":2023
+"month":3
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"837480571262577.wGjfOKgoav"
+"result":{
+"png":{
+"mimetype":"image/png;base64"
+"metadata":[]
+"content":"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"
+"name":"mysql-2023-3.png"
+}
+"csv":{
+"mimetype":"application/csv;base64"
+"metadata":[]
+"content":"5ODy4Dvw5ePo8fLw4Pbo6Dsi7u/r4PLo4vjo5SDq6+jl7fL7IgoyMDIzLTAzLTAxOzA7MAoyMDIzLTAzLTAyOzA7MAoyMDIzLTAzLTAzOzA7MAoyMDIzLTAzLTA0OzA7MAoyMDIzLTAzLTA1OzA7MAoyMDIzLTAzLTA2OzA7MAoyMDIzLTAzLTA3OzA7MAoyMDIzLTAzLTA4OzA7MAoyMDIzLTAzLTA5OzA7MAoyMDIzLTAzLTEwOzA7MAoyMDIzLTAzLTExOzA7MAoyMDIzLTAzLTEyOzA7MAoyMDIzLTAzLTEzOzA7MAoyMDIzLTAzLTE0OzA7MAoyMDIzLTAzLTE1OzA7MAoyMDIzLTAzLTE2OzA7MAoyMDIzLTAzLTE3OzA7MAoyMDIzLTAzLTE4OzA7MAoyMDIzLTAzLTE5OzA7MAoyMDIzLTAzLTIwOzA7MAoyMDIzLTAzLTIxOzA7MAoyMDIzLTAzLTIyOzA7MAoyMDIzLTAzLTIzOzA7MAoyMDIzLTAzLTI0OzA7MAoyMDIzLTAzLTI1OzA7MAoyMDIzLTAzLTI2OzA7MAoyMDIzLTAzLTI3OzA7MAoyMDIzLTAzLTI4OzA7MAoyMDIzLTAzLTI5OzA7MAoyMDIzLTAzLTMwOzA7MAoyMDIzLTAzLTMxOzA7MAo="
+"name":"loading_hosters.ru_2023_3.csv"
+}
+"data":[
+[
+"2023-03-01"
+0
+0
+]
+[
+"2023-03-02"
+0
+0
+]
+[
+"2023-03-03"
+0
+0
+]
+[
+"2023-03-04"
+0
+0
+]
+[
+"2023-03-05"
+0
+0
+]
+[
+"2023-03-06"
+0
+0
+]
+[
+"2023-03-07"
+0
+0
+]
+[
+"2023-03-08"
+0
+0
+]
+[
+"2023-03-09"
+0
+0
+]
+[
+"2023-03-10"
+0
+0
+]
+[
+"2023-03-11"
+0
+0
+]
+[
+"2023-03-12"
+0
+0
+]
+[
+"2023-03-13"
+0
+0
+]
+[
+"2023-03-14"
+0
+0
+]
+[
+"2023-03-15"
+0
+0
+]
+[
+"2023-03-16"
+0
+0
+]
+[
+"2023-03-17"
+0
+0
+]
+[
+"2023-03-18"
+0
+0
+]
+[
+"2023-03-19"
+0
+0
+]
+[
+"2023-03-20"
+0
+0
+]
+[
+"2023-03-21"
+0
+0
+]
+[
+"2023-03-22"
+0
+0
+]
+[
+"2023-03-23"
+0
+0
+]
+[
+"2023-03-24"
+0
+0
+]
+[
+"2023-03-25"
+0
+0
+]
+[
+"2023-03-26"
+0
+0
+]
+[
+"2023-03-27"
+0
+0
+]
+[
+"2023-03-28"
+0
+0
+]
+[
+"2023-03-29"
+0
+0
+]
+[
+"2023-03-30"
+0
+0
+]
+[
+"2023-03-31"
+0
+0
+]
+]
+}
+}
+
+getLinkStatistics
+метод
+описание
+Возвращает статистику по реферальной ссылке
+возвращаемые значения в свойствах объекта
+'png' array данные для вывода в виде изображения в формате png:
+'mimetype' string MIME тип image/png;base64
+'metadata' array мета-данные
+'content' string содержимое в base64
+'name' string название файла
+'csv' array данные для вывода в виде таблицы в формате csv:
+'mimetype' string MIME тип application/csv;base64
+'metadata' array мета-данные
+'content' string содержимое в base64
+'name' string название файла
+'data' array данные для вывода гистограммы:
+0: string дата
+1: int кол-во переходов
+2: int кол-во регистраций
+3: int кол-во оплативших клиентов
+параметры в запросе
+year
+integer
+год
+month
+integer
+месяц
+тип данных в ответе
+object
+пример запроса
+{
+"jsonrpc":"2.0"
+"method":"getLinkStatistics"
+"params":{
+"year":2023
+"month":3
+}
+}
+
+пример ответа
+{
+"jsonrpc":"2.0"
+"id":"603299965331499.ZbrOhGZYUQ"
+"result":{
+"png":{
+"mimetype":"image/png;base64"
+"metadata":[]
+"content":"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"
+"name":"mysql-2023-3.png"
+}
+"csv":{
+"mimetype":"application/csv;base64"
+"metadata":[]
+"content":"5ODy4Dvv5fDl9e7k+zvw5ePo8fLw4Pbo6Dsi7u/r4PLo4vjo5SDq6+jl7fL7IgoyMDIzLTAzLTAxOzA7MDswCjIwMjMtMDMtMDI7MDswOzAKMjAyMy0wMy0wMzswOzA7MAoyMDIzLTAzLTA0OzA7MDswCjIwMjMtMDMtMDU7MDswOzAKMjAyMy0wMy0wNjswOzA7MAoyMDIzLTAzLTA3OzA7MDswCjIwMjMtMDMtMDg7MDswOzAKMjAyMy0wMy0wOTswOzA7MAoyMDIzLTAzLTEwOzA7MDswCjIwMjMtMDMtMTE7MDswOzAKMjAyMy0wMy0xMjswOzA7MAoyMDIzLTAzLTEzOzA7MDswCjIwMjMtMDMtMTQ7MDswOzAKMjAyMy0wMy0xNTswOzA7MAoyMDIzLTAzLTE2OzA7MDswCjIwMjMtMDMtMTc7MDswOzAKMjAyMy0wMy0xODswOzA7MAoyMDIzLTAzLTE5OzA7MDswCjIwMjMtMDMtMjA7MDswOzAKMjAyMy0wMy0yMTswOzA7MAoyMDIzLTAzLTIyOzA7MDswCjIwMjMtMDMtMjM7MDswOzAKMjAyMy0wMy0yNDswOzA7MAoyMDIzLTAzLTI1OzA7MDswCjIwMjMtMDMtMjY7MDswOzAKMjAyMy0wMy0yNzswOzA7MAoyMDIzLTAzLTI4OzA7MDswCjIwMjMtMDMtMjk7MDswOzAKMjAyMy0wMy0zMDswOzA7MAoyMDIzLTAzLTMxOzA7MDswCg=="
+"name":"loading_2023_3.csv"
+}
+"data":[
+[
+"2023-03-01"
+0
+0
+0
+]
+[
+"2023-03-02"
+0
+0
+0
+]
+[
+"2023-03-03"
+0
+0
+0
+]
+[
+"2023-03-04"
+0
+0
+0
+]
+[
+"2023-03-22"
+0
+0
+0
+]
+[
+"2023-03-23"
+0
+0
+0
+]
+[
+"2023-03-24"
+0
+0
+0
+]
+[
+"2023-03-25"
+0
+0
+0
+]
+[
+"2023-03-26"
+0
+0
+0
+]
+[
+"2023-03-27"
+0
+0
+0
+]
+[
+"2023-03-28"
+0
+0
+0
+]
+[
+"2023-03-29"
+0
+0
+0
+]
+[
+"2023-03-30"
+0
+0
+0
+]
+[
+"2023-03-31"
+0
+0
+0
+]
+]
+}
+}
+
+Стань партнером
+Выгодное предложение SpaceWeb:
+до 48% вознаграждение ежемесячно,
+быстрая оплата на карту,
+работа по договору.
+Подробнее
+Услуги
+Хостинг сайтов
+Облачные серверы
+VPS/VDS
+Регистрация доменов
+Конструктор сайтов
+Аренда серверов
+SSL-сертификаты
+Лицензии на CMS
+Полезное
+Whois сервис
+Бесплатный хостинг
+Дешевый хостинг
+Бесплатный VPS
+Дешевый VPS
+Акции и бонусы
+API SpaceWeb
+РБК: главные новости России и мира
+Свежие новости компаний
+РБК Инвестиции: котировки
+Курсы по программированию и IT
+Решения
+Docker
+Node.js
+GitLab
+NextCloud
+Rocket.Chat
+ispmanager
+BitrixVM
+VPS на Linux
+Все решения
+О компании
+О компании SpaceWeb
+Отзывы клиентов
+Новости компании
+Бортовой журнал
+Контакты
+Вакансии
+Поддержка
+Вопросы и ответы
+Способы оплаты
+Реквизиты
+
+Скачать приложение
+
+
+Политика конфиденциальности
+Правила
+Политика обработки персональных данных
+Оферты и документы
++7 (812) 209-41-49 (в Санкт-Петербурге),
++7 (495) 109-41-49 (в Москве),
+8 (800) 777-86-49 (бесплатно по России)
+
+
+© 2001-2026 ООО «СпейсВэб» Все права защищены.
+Общество с ограниченной ответственностью «СпейсВэб». Адрес юридического лица: 197046, г. Санкт-Петербург, вн.тер.г. муниципальный округ Посадский, ул. Чапаева, д. 15 литера А, помещ. 1-Н, офис А-105.Адрес офиса: 197046, Санкт-Петербург, ул. Чапаева, д. 15, лит. А, 1 этаж, офис А-105.
+Электронный адрес для направления юридически значимых сообщений и заявлений о нарушении авторских и (или) смежных прав: feedback@sweb.ru. Настоящий ресурс может содержать материалы 18+.
+Платформа управления облачными сервисами, услугами и хостингом SpaceWeb включена в реестр российского ПО.Запись №30259 от 22.10.2025. Права на использование Платформы предоставляются по модели SaaS (Software as a Service) посредством удаленного доступа к Платформе через информационно-телекоммуникационную сеть Интернет.
